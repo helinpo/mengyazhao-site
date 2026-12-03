@@ -1,0 +1,203 @@
+#!/usr/bin/env python3
+"""Static site generator for mengyazhao.com. Usage: build.py <images_dir> <out_dir>"""
+import sys, os, csv, re, html
+from PIL import Image, ImageFilter, ImageOps
+import numpy as np
+from scipy import ndimage as ndi
+
+SRC, OUT = sys.argv[1], sys.argv[2]
+IMG = os.path.join(OUT, 'img')
+os.makedirs(IMG, exist_ok=True)
+E = html.escape
+
+# ---------------------------------------------------------------- images
+def _open(path):
+    im = ImageOps.exif_transpose(Image.open(path))
+    if im.mode in ('RGBA', 'LA', 'P'):
+        im = im.convert('RGBA'); bg = Image.new('RGB', im.size, (255, 255, 255)); bg.paste(im, mask=im.split()[3]); im = bg
+    return im.convert('RGB')
+
+def web(rel, key):
+    """Write large + thumb JPEGs once; return (thumb_w, thumb_h)."""
+    big, th = os.path.join(IMG, key + '.jpg'), os.path.join(IMG, key + '-t.jpg')
+    if not (os.path.exists(big) and os.path.exists(th)):
+        im = _open(os.path.join(SRC, rel))
+        a = im.copy(); a.thumbnail((1600, 1600), Image.LANCZOS); a.save(big, quality=83, optimize=True, progressive=True)
+        b = im.copy(); b.thumbnail((720, 720), Image.LANCZOS); b.save(th, quality=80, optimize=True)
+    with Image.open(th) as t:
+        return t.size
+
+def cutout(rel, key):
+    out = os.path.join(IMG, key + '-cut.webp')
+    if os.path.exists(out): return
+    im = _open(os.path.join(SRC, rel)); im.thumbnail((1500, 1500), Image.LANCZOS)
+    a = np.asarray(im).astype(np.int16); mx, mn = a.max(2), a.min(2)
+    cand = (mx - mn < 17) & (mn > 186)
+    lab, _ = ndi.label(cand)
+    border = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
+    bg = ndi.binary_closing(np.isin(lab, border[border > 0]), iterations=3)
+    fg = ndi.binary_opening(~bg, iterations=3)
+    l2, n2 = ndi.label(fg); sizes = ndi.sum(fg, l2, range(1, n2 + 1))
+    fg = ndi.binary_fill_holes(np.isin(l2, [i + 1 for i, s in enumerate(sizes) if s > 0.004 * fg.size]))
+    fg = ndi.binary_erosion(fg, iterations=2)
+    alpha = Image.fromarray((fg * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6))
+    o = im.convert('RGBA'); o.putalpha(alpha)
+    o = o.crop(alpha.point(lambda v: 255 if v > 8 else 0).getbbox()); o.thumbnail((1000, 1000), Image.LANCZOS)
+    o.save(out, quality=88, method=6)
+
+CAPS = {}
+with open(os.path.join(SRC, 'captions.csv'), encoding='utf-8-sig') as f:
+    for r in list(csv.reader(f))[1:]:
+        CAPS[r[2]] = r[3]
+
+CAMERA = re.compile(r'^(IMG_|DSCF|DSC_|MS__|HPM_|[0-9A-Fa-f]{8}-|\d+[_ ]?[A-Za-z]?$|\d+$|photo\d|mushroom\d|ceramic\d|character|illl|series\d|cover$|作业|W5A)')
+def caption(rel):
+    fn = os.path.splitext(os.path.basename(rel))[0].split('_', 1)[1]
+    c = (CAPS.get(rel) or '').strip()
+    if c and os.path.splitext(c)[0] != fn and not re.search(r'\.(jpe?g|png|gif)$', c, re.I):
+        return c
+    name = fn.replace('+', ' ').replace('_', ' ').strip()
+    if CAMERA.match(fn) or len(name) < 4: return ''
+    name = re.sub(r',?\s*Mengya ?Zhao.*$', '', name, flags=re.I)
+    name = re.sub(r'\s+\d$', '', name)
+    return name.strip()
+
+def folder(name, lo=1, hi=10**6, skip=()):
+    out = []
+    for fn in sorted(os.listdir(os.path.join(SRC, name))):
+        n = int(fn.split('_', 1)[0])
+        if lo <= n <= hi and n not in skip: out.append(name + '/' + fn)
+    return out
+
+# ---------------------------------------------------------------- layout
+FONT = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Inter:wght@400;500;600&display=swap'
+NAV = [('sculpture', 'Sculpture', 'sculpture/the-cost-of-passing/'), ('print', 'Print & Digital', 'print-digital/printmaking/'),
+       ('public', 'Public Art', 'public-art/'), ('about', 'About', 'about/'), ('cv', 'CV', 'cv/')]
+SUB = {'sculpture': [('The Cost of Passing', 'sculpture/the-cost-of-passing/'), ('Minor Discomfort', 'sculpture/minor-discomfort/'),
+                     ('Earlier Work', 'sculpture/earlier-work/'), ('Functional Ceramics', 'sculpture/functional-ceramics/')],
+       'print': [('Printmaking', 'print-digital/printmaking/'), ('Illustration', 'print-digital/illustration/'),
+                 ('One Hundred Dogs', 'print-digital/one-hundred-dogs/'), ('Digital Collage', 'print-digital/digital-collage/'), ('Paper', 'print-digital/paper/')]}
+EMAIL, IG = 'inquiry@mengyazhao.com', 'https://www.instagram.com/mengyazhaoo/'
+DESC = 'Mengya Zhao is a Vancouver-based artist working in hand-built ceramic sculpture.'
+
+def write(path, s):
+    p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
+    open(p, 'w', encoding='utf-8').write(s)
+
+def page(path, title, sec, body, home=False):
+    depth = path.count('/'); R = '../' * depth
+    head = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{E(title)}</title><meta name="description" content="{E(DESC)}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{FONT}" rel="stylesheet"><link rel="stylesheet" href="{R}style.css"></head>'''
+    if home:
+        write(path + 'index.html', head + f'<body class="home">{body.replace("{R}", R)}</body></html>'); return
+    nav = ''.join(f'<a href="{R}{h}"{" aria-current=\"page\"" if k == sec else ""}>{E(l)}</a>' for k, l, h in NAV) + f'<a href="mailto:{EMAIL}">Email</a>'
+    sub = ''
+    if sec in SUB:
+        sub = '<nav class="sub" aria-label="Section">' + ''.join(f'<a href="{R}{h}"{" aria-current=\"page\"" if h == path else ""}>{E(l)}</a>' for l, h in SUB[sec]) + '</nav>'
+    write(path + 'index.html', head + f'''<body class="s-{sec}"><header class="top"><a class="name" href="{R}">Mengya Zhao</a><nav aria-label="Main">{nav}</nav></header>
+{sub}<main>{body.replace("{R}", R)}</main>
+<footer class="foot"><span>© Mengya Zhao</span><span><a href="mailto:{EMAIL}">{EMAIL}</a> <a href="{IG}">Instagram</a></span></footer></body></html>''')
+
+def figs(items, cls='grid'):
+    out = [f'<section class="{cls}">']
+    for i, rel in enumerate(items):
+        key = re.sub(r'[^a-z0-9]+', '-', os.path.splitext(rel)[0].lower()).strip('-')[:60]
+        w, h = web(rel, key); c = caption(rel)
+        out.append(f'<figure><a href="{{R}}img/{key}.jpg"><img src="{{R}}img/{key}-t.jpg" width="{w}" height="{h}" loading="lazy" alt="{E(c) if c else "Artwork by Mengya Zhao"}"></a>' + (f'<figcaption>{E(c)}</figcaption>' if c else '') + '</figure>')
+    out.append('</section>'); return '\n'.join(out)
+
+def gallery(path, title, sec, kicker, intro, items):
+    body = f'<div class="intro"><p class="kicker">{E(kicker)}</p><h1>{E(title)}</h1>' + ''.join(f'<p>{p}</p>' for p in intro) + '</div>' + figs(items)
+    page(path, f'{title} | Mengya Zhao', sec, body)
+
+# ---------------------------------------------------------------- content
+H = '00-Homepage/'
+WORKS = [
+ dict(slug='the-little-mermaid', title='The Little Mermaid', src='Hans Christian Andersen', img=folder('00-Homepage', 6, 6)[0], materials='Stoneware, wire', size='23 × 48 × 42 cm', photo='Byron Dauncey'),
+ dict(slug='the-wild-swans', title='The Wild Swans', src='Hans Christian Andersen', img=folder('00-Homepage', 3, 3)[0]),
+ dict(slug='the-singing-bone', title='The Singing Bone', src='Brothers Grimm', img=folder('00-Homepage', 4, 4)[0]),
+ dict(slug='the-goose-girl', title='The Goose Girl', src='Brothers Grimm', img=folder('00-Homepage', 2, 2)[0]),
+ dict(slug='the-robber-bridegroom', title='The Robber Bridegroom', src='Brothers Grimm', img=folder('00-Homepage', 1, 1)[0]),
+]
+LATER = [('06', 'Jorinde and Joringel', 'Photographs to come'), ('07', 'Maiden Maleen', 'Photographs to come'), ('08', 'Brother and Sister', 'In the studio'),
+         ('09', 'The Three Languages', 'In the studio'), ('10', 'Faithful John', 'In the studio')]
+for w in WORKS:
+    w['key'] = 'cop-' + w['slug']; w['tw'], w['th'] = web(w['img'], w['key']); cutout(w['img'], w['key'])
+
+COP_INTRO = ['<i>The Cost of Passing</i> rebuilds the fairy tales of the Brothers Grimm and Hans Christian Andersen, the two books Zhao read most as a child in southwest China. Every tale she chooses turns on a voice that runs into trouble, and each one fails differently.',
+ 'The Little Mermaid trades her voice for legs. In The Wild Swans the voice is intact but sealed from inside. In The Singing Bone a dead man\'s voice returns only after a stranger carves his bone into the mouthpiece of a horn. The Goose Girl may tell the truth only to an iron stove. The bride in The Robber Bridegroom may describe a murder only by calling it a dream.']
+BIO = ['Mengya Zhao is a Vancouver-based artist, born in Sichuan, China, working in hand-built ceramic sculpture. Trained in animation and printmaking, she turned to clay in 2018. Her work examines voice: how people speak or stay silent, and what carries the words that go unsaid. Her current series, <i>The Cost of Passing</i>, rebuilds European fairy tales as studies of how a voice is traded, withheld, or allowed only in a permitted form.',
+ 'Her work is held in the collections of the Victoria and Albert Museum, London, and the Museu de Ceràmica de Manises, Spain. She received the Craft Ontario Craft Award in 2025.']
+STATEMENT = ['I make hand-built ceramic sculptures about voice: how it is blocked, traded, withheld, or carried by something other than the speaker.',
+ 'I do not throw. I work slowly, in parts, and each piece is built around something that is not there: an edge, a rim, a place where a load-bearing element should be and is not.',
+ 'I call the larger subject minor discomfort: the small daily frictions too slight to complain about and too persistent to forget. Alone, each moment is trivial. Together, they decide who moves through public life with ease and who is always quietly adjusting.',
+ 'I have spent my life receiving edges. In clay, I build the part that went missing and make it carry the weight.']
+CV = [('Upcoming', ['2027|Clay City Winter Residency, Throwing Shapes, Dublin, Ireland', '2027|Medalta in the Historic Clay District, Medicine Hat, Canada']),
+ ('Residencies', ['2026|Deer Lake Artist Residencies Program, Shadbolt Centre for the Arts, Burnaby, Canada', '2026|Medalta in the Historic Clay District, Medicine Hat, Canada', '2025–26|Residency 4.0, Höchster Porzellan-Manufaktur, Frankfurt am Main, Germany', '2025|TD Residency, Canadian Clay and Glass Gallery, Waterloo, Canada', '2024|Medalta in the Historic Clay District, Medicine Hat, Canada']),
+ ('Collections', ['2026|Museu de Ceràmica de Manises, Valencia, Spain', '2025|Victoria and Albert Museum, London, UK']),
+ ('Awards & grants', ['2026|Artistic Creation Grant, Canada Council for the Arts', '2025|Research and Creation Grant, Canada Council for the Arts', '2025|Craft Award, Craft Ontario, Toronto, Canada', '2025|Emma Award, Britannia Art Gallery, Vancouver, Canada', '2025|Shortlist, CICA Vancouver International Emerging to Mid-career Art Awards']),
+ ('Solo exhibitions', ['2026|<i>Delve into the Unspoken</i>, Dr. Sun Yat-Sen Classical Chinese Garden, Vancouver, Canada', '2025|<i>Muted Tensions</i>, Emma Award Exhibition, Britannia Art Gallery, Vancouver, Canada', '2024|<i>A Whimsical Dance of Porcelain</i>, The Fifty Fifty Arts Collective, Victoria, Canada', '2023|<i>Super Safe</i>, This Gallery, Vancouver, Canada', '2021|<i>The Encounter Calms Her Down</i>, Slice of Life Gallery, Vancouver, Canada']),
+ ('Selected group exhibitions', ['2026|<i>Porzellan im Fokus: 280 Jahre HPM</i>, Höchster Porzellan-Manufaktur, Frankfurt am Main, Germany', '2026|XVII Bienal Internacional de Cerámica de Manises, Valencia, Spain', '2025–27|<i>Dimensions</i>, Victoria and Albert Museum, London, UK', '2025|Perspectives Triennial, Cultural Center of Andenne, Belgium', '2025|Craft Awards Exhibition, Craft Ontario, Toronto, Canada', '2025|Residency Exhibition, Canadian Clay and Glass Gallery, Waterloo, Canada', '2025|<i>Calisse de Goblet</i>, Entretemps Gallery, Montréal, Canada', '2025|<i>Maybe Mirror</i>, M.O.L.D. Gallery, Vancouver, Canada', '2018|International Ceramic Art Competition, Blue Line Arts, Roseville, CA, USA', '2018|10x10x10xTieton, Tieton Arts & Humanities, Tieton, WA, USA']),
+ ('Public art & community', ['2026|<i>Axolotl</i>, kinetic illuminated lantern, Still Moon Moon Festival, Vancouver, Canada', '2020–25|Suzhou Alley Women\'s Mural, Dr. Sun Yat-Sen Classical Chinese Garden, Vancouver, Canada', '2023|Parade of Lost Souls, installation, Britannia Community Centre, Vancouver, Canada', '2020–22|Lantern installations, Still Moon Moon Festival, Vancouver, Canada', '2017|Vancouver Mural Festival, Vancouver, Canada']),
+ ('Press & publications', ['2026|<i>SKIDMARX</i>, anthology zine, Moniker Press Studio, Vancouver, Canada', '2025|Clay Spotlight feature, FUSION Magazine, Canada', '2020|<i>Confetti</i>, zine, Sicily, Italy']),
+ ('Education', ['2018–23|Ceramics courses, Hand Eye Design Ceramics, Vancouver, Canada', '2013–15|MSc, International Business, University of Hertfordshire, UK', '2011–15|MBA, Vancouver Island University, Nanaimo, Canada', '2007–11|BFA, Animation, Xihua University, Sichuan, China'])]
+
+# ---------------------------------------------------------------- pages
+def cut(w, cls=''):
+    return f'<a class="cut {cls}" href="{{R}}sculpture/the-cost-of-passing/{w["slug"]}/"><img src="{{R}}img/{w["key"]}-cut.webp" alt="{E(w["title"])}, ceramic sculpture"></a>'
+W = {w['slug']: w for w in WORKS}
+portrait = folder('10-About')[0]; web(portrait, 'portrait')
+home = f'''<section class="band b1"><div class="hero"><nav class="big" aria-label="Main">
+<a href="{{R}}sculpture/the-cost-of-passing/">Sculpture</a><a href="{{R}}print-digital/printmaking/">Print &amp; Digital</a><a href="{{R}}public-art/">Public Art</a><a href="{{R}}about/">About</a><a href="{{R}}cv/">CV</a><a href="mailto:{EMAIL}">Email</a></nav>
+<div class="cluster">{cut(W['the-singing-bone'],'c1')}{cut(W['the-little-mermaid'],'c2')}{cut(W['the-goose-girl'],'c3')}{cut(W['the-wild-swans'],'c4')}{cut(W['the-robber-bridegroom'],'c5')}</div></div>
+<h1 class="giant">Mengya Zhao</h1><p class="small">Ceramic sculpture. Vancouver, Canada.</p></section><div class="fade f12"></div>
+<section class="band b2"><h2>Sculpture</h2><div class="row"><div class="links">
+<a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing <small>2026 to now</small></a><a href="{{R}}sculpture/minor-discomfort/">Minor Discomfort <small>2024 to 2026</small></a><a href="{{R}}sculpture/earlier-work/">Earlier Work <small>2021 to 2023</small></a><a href="{{R}}sculpture/functional-ceramics/">Functional Ceramics</a></div>
+<div class="trio">{cut(W['the-goose-girl'])}{cut(W['the-wild-swans'])}{cut(W['the-singing-bone'])}</div></div></section><div class="fade f23"></div>
+<section class="band b3"><h2>Print &amp; Digital</h2><div class="links wide">''' + ''.join(f'<a href="{{R}}{h}">{E(l)}</a>' for l, h in SUB['print']) + f'''</div></section><div class="fade f34"></div>
+<section class="band b4"><h2>Public Art</h2><p class="lead">The Suzhou Alley Women's Mural, the Vancouver Mural Festival, and lanterns for the Still Moon Moon Festival.</p><div class="links wide"><a href="{{R}}public-art/">See the projects</a></div></section><div class="fade f45"></div>
+<section class="band b5"><h2>About</h2><div class="row"><img class="me" src="{{R}}img/portrait-t.jpg" alt="Mengya Zhao in the studio" loading="lazy">
+<div><p class="lead">Mengya Zhao is a Vancouver-based artist working in hand-built ceramic sculpture. Her work examines voice: how people speak or stay silent, and what carries the words that go unsaid.</p>
+<div class="links wide"><a href="{{R}}about/">Read more</a><a href="{{R}}cv/">CV</a><a href="mailto:{EMAIL}">Email</a><a href="{IG}">Instagram</a></div></div></div><p class="small rule">© Mengya Zhao</p></section>'''
+page('', 'Mengya Zhao | Ceramic sculpture', 'home', home, home=True)
+
+# series + works
+tiles = ''.join(f'<a class="cut tile" href="{{R}}sculpture/the-cost-of-passing/{w["slug"]}/"><img src="{{R}}img/{w["key"]}-cut.webp" alt="{E(w["title"])}, ceramic sculpture" loading="lazy"><span><b>{i:02d}</b><span><strong>{E(w["title"])}</strong><br><small>{E(w["src"])}, 2026</small></span></span></a>' for i, w in enumerate(WORKS, 1))
+later = ''.join(f'<li><b>{n}</b><strong>{E(t)}</strong><small>{E(s)}</small></li>' for n, t, s in LATER)
+page('sculpture/the-cost-of-passing/', 'The Cost of Passing | Mengya Zhao', 'sculpture',
+     '<div class="intro split"><div><p class="kicker">Sculpture, 2026 to now</p><h1>The Cost of Passing</h1></div><div>' + ''.join(f'<p>{p}</p>' for p in COP_INTRO) +
+     '<p class="credit">Supported by the Canada Council for the Arts.</p></div></div><section class="tiles">' + tiles + '</section><section class="later"><h2 class="kicker">Also in the series</h2><ul>' + later + '</ul></section>')
+for i, w in enumerate(WORKS):
+    rows = [('After', w['src']), ('Year', '2026')] + [(k.title(), w[k]) for k in ('materials', 'size') if w.get(k)] + ([('Photo', w['photo'])] if w.get('photo') else [])
+    nxt = WORKS[(i + 1) % len(WORKS)]
+    page(f'sculpture/the-cost-of-passing/{w["slug"]}/', f'{w["title"]} | Mengya Zhao', 'sculpture',
+         f'<p class="crumb"><a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing</a> / {i+1:02d} of {len(WORKS):02d}</p><div class="work"><a href="{{R}}img/{w["key"]}.jpg"><img src="{{R}}img/{w["key"]}.jpg" alt="{E(w["title"])}, ceramic sculpture by Mengya Zhao"></a><div><h1>{E(w["title"])}</h1><dl>' +
+         ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows) + f'</dl><p class="links wide"><a href="{{R}}sculpture/the-cost-of-passing/">All works</a><a class="next" href="{{R}}sculpture/the-cost-of-passing/{nxt["slug"]}/">Next: {E(nxt["title"])}</a></p></div></div>')
+
+gallery('sculpture/minor-discomfort/', 'Minor Discomfort', 'sculpture', 'Sculpture, 2024 to 2026',
+        ['The small daily frictions too slight to complain about and too persistent to forget. A conversation half heard. A joke that arrives a second late. A room arranged for someone else. Alone, each moment is trivial. Together, they decide who moves through public life with ease and who is always quietly adjusting.'],
+        folder('00-Homepage', 8, 33))
+gallery('sculpture/earlier-work/', 'Earlier Work', 'sculpture', 'Sculpture and installation, 2021 to 2023', [], folder('01-Ceramic-Sculptures'))
+gallery('sculpture/functional-ceramics/', 'Functional Ceramics', 'sculpture', 'Cups, vessels and objects',
+        ['Ceramics made for the table: mugs, cups, teapots, vases and candle holders, first taken to coffee shops, restaurants and dessert stores to test the boundary between everyday food ware and art.'], folder('02-Functional-Ceramics'))
+gallery('print-digital/printmaking/', 'Printmaking', 'print', 'Monotype, linocut, woodblock, etching', [], folder('03-Printmaking'))
+gallery('print-digital/illustration/', 'Illustration', 'print', 'Digital illustration', [], folder('04-Illustration'))
+gallery('print-digital/one-hundred-dogs/', 'One Hundred Dogs', 'print', 'One hundred dogs in my neighbourhood', [], folder('05-One-Hundred-Dogs'))
+gallery('print-digital/digital-collage/', 'Digital Collage', 'print', 'Digital collage, 2016 to 2018', [], folder('08-Digital-Collage'))
+gallery('print-digital/paper/', 'Paper', 'print', 'Paper works, 2016 to 2017', [], folder('06-Craft-Paper'))
+
+pub = [x for t, xs in CV if t.startswith('Public') for x in xs]
+page('public-art/', 'Public Art | Mengya Zhao', 'public', '<div class="intro"><p class="kicker">Murals, lanterns, installations</p><h1>Public Art</h1></div><ul class="cvlist wide">' +
+     ''.join(f'<li><b>{y}</b><span>{t}</span></li>' for y, t in (x.split('|') for x in pub)) + '</ul>')
+page('about/', 'About | Mengya Zhao', 'about', '<div class="about"><figure><img src="{R}img/portrait.jpg" alt="Mengya Zhao in the studio, smiling, wearing a blue hooded sweatshirt"><figcaption>Photo: Marie Schwarze</figcaption></figure><div><h1>About</h1><p class="credit">Mengya, pronounced MENG-ya. Based in Vancouver, Canada.</p>' +
+     ''.join(f'<p>{p}</p>' for p in BIO) + '<h2 class="kicker">Statement</h2>' + ''.join(f'<p>{p}</p>' for p in STATEMENT) + '<p class="links wide"><a class="next" href="{R}cv/">Read the full CV</a></p></div></div>')
+def cvsec(t, xs):
+    return f'<section><h2 class="kicker">{E(t)}</h2><ul class="cvlist">' + ''.join(f'<li><b>{y}</b><span>{x}</span></li>' for y, x in (i.split('|') for i in xs)) + '</ul></section>'
+page('cv/', 'CV | Mengya Zhao', 'cv', '<div class="intro"><h1>CV</h1></div><div class="cv"><div>' + ''.join(cvsec(*s) for s in CV[:5]) + '</div><div>' + ''.join(cvsec(*s) for s in CV[5:]) + '</div></div>')
+
+write('style.css', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css'), encoding='utf-8').read())
+write('.nojekyll', '')
+n = sum(len(f) for _, _, f in os.walk(OUT)); size = sum(os.path.getsize(os.path.join(d, x)) for d, _, f in os.walk(OUT) for x in f)
+print(f'{n} files, {size/1e6:.0f} MB')
