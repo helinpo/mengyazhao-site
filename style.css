@@ -73,3 +73,4 @@ main .links{font-size:18px}.next{color:var(--blue)}
 .me{flex:0 1 200px;width:200px;aspect-ratio:2/3;object-fit:cover}
 .rule{border-top:1.5px solid var(--ink);padding-top:16px;margin:0}
 @media (max-width:640px){.top{padding-top:12px}.name{font-size:26px}.top nav{font-size:16px;gap:0 18px}.fade{height:90px}}
+.ig{max-width:420px}.ig iframe{max-width:100%!important;min-width:0!important}

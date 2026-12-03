@@ -79,16 +79,20 @@ SUB = {'sculpture': [('The Cost of Passing', 'sculpture/the-cost-of-passing/'), 
                  ('One Hundred Dogs', 'print-digital/one-hundred-dogs/'), ('Digital Collage', 'print-digital/digital-collage/'), ('Paper', 'print-digital/paper/')]}
 EMAIL, IG = 'inquiry@mengyazhao.com', 'https://www.instagram.com/mengyazhaoo/'
 DESC = 'Mengya Zhao is a Vancouver-based artist working in hand-built ceramic sculpture.'
+SITE = 'https://www.mengyazhao.com/'
+PAGES = []
 
 def write(path, s):
     p = os.path.join(OUT, path); os.makedirs(os.path.dirname(p), exist_ok=True)
     open(p, 'w', encoding='utf-8').write(s)
 
 def page(path, title, sec, body, home=False):
-    depth = path.count('/'); R = '../' * depth
+    depth = path.count('/'); R = '../' * depth; PAGES.append(path)
     head = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(DESC)}">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="{R}favicon.svg" type="image/svg+xml"><link rel="canonical" href="{SITE}{path}">
+<meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(DESC)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}img/cop-the-robber-bridegroom.jpg">
 <link href="{FONT}" rel="stylesheet"><link rel="stylesheet" href="{R}style.css"></head>'''
     if home:
         write(path + 'index.html', head + f'<body class="home">{body.replace("{R}", R)}</body></html>'); return
@@ -108,8 +112,8 @@ def figs(items, cls='grid'):
         out.append(f'<figure><a href="{{R}}img/{key}.jpg"><img src="{{R}}img/{key}-t.jpg" width="{w}" height="{h}" loading="lazy" alt="{E(c) if c else "Artwork by Mengya Zhao"}"></a>' + (f'<figcaption>{E(c)}</figcaption>' if c else '') + '</figure>')
     out.append('</section>'); return '\n'.join(out)
 
-def gallery(path, title, sec, kicker, intro, items, credit=None):
-    body = f'<div class="intro"><p class="kicker">{E(kicker)}</p><h1>{E(title)}</h1>' + ''.join(f'<p>{p}</p>' for p in intro) + (f'<p class="credit">{credit}</p>' if credit else '') + '</div>' + figs(items)
+def gallery(path, title, sec, kicker, intro, items, credit=None, extra=''):
+    body = f'<div class="intro"><p class="kicker">{E(kicker)}</p><h1>{E(title)}</h1>' + ''.join(f'<p>{p}</p>' for p in intro) + (f'<p class="credit">{credit}</p>' if credit else '') + '</div>' + extra + figs(items)
     page(path, f'{title} | Mengya Zhao', sec, body)
 
 # ---------------------------------------------------------------- content
@@ -137,11 +141,11 @@ STATEMENT = ['I make hand-built ceramic sculptures about voice: how it is blocke
 CV = [('Upcoming', ['2027|Clay City Winter Residency, Throwing Shapes, Dublin, Ireland', '2027|Medalta in the Historic Clay District, Medicine Hat, Canada']),
  ('Residencies', ['2026|Deer Lake Artist Residencies Program, Shadbolt Centre for the Arts, Burnaby, Canada', '2026|Medalta in the Historic Clay District, Medicine Hat, Canada', '2025–26|Residency 4.0, Höchster Porzellan-Manufaktur, Frankfurt am Main, Germany', '2025|TD Residency, Canadian Clay and Glass Gallery, Waterloo, Canada', '2024|Medalta in the Historic Clay District, Medicine Hat, Canada']),
  ('Collections', ['2026|Museu de Ceràmica de Manises, Valencia, Spain', '2025|Victoria and Albert Museum, London, UK']),
- ('Awards & grants', ['2026|Artistic Creation Grant, Canada Council for the Arts', '2025|Research and Creation Grant, Canada Council for the Arts', '2025|Craft Award, Craft Ontario, Toronto, Canada', '2025|Emma Award, Britannia Art Gallery, Vancouver, Canada', '2025|Shortlist, CICA Vancouver International Emerging to Mid-career Art Awards']),
+ ('Awards & grants', ['2026|Artistic Creation Grant, Canada Council for the Arts', '2025|Research and Creation Grant, Canada Council for the Arts', '2025|Craft Award, Craft Ontario, Toronto, Canada', '2025|Emma Award, Britannia Art Gallery, Vancouver, Canada', '2025|Shortlist, CICA Vancouver International Emerging to Mid-career Art Awards', '2018|Featured Artist, Vancouver Mural Festival, Vancouver, Canada', '2017|Runner-up, VMS Annual Mushroom Show Poster Design Competition', '2015|Applied Arts Student Award, Ontario Science Centre, Toronto, Canada', '2010|Monthly Illustrator, eYeka.com, Singapore']),
  ('Solo exhibitions', ['2026|<i>Delve into the Unspoken</i>, Dr. Sun Yat-Sen Classical Chinese Garden, Vancouver, Canada', '2025|<i>Muted Tensions</i>, Emma Award Exhibition, Britannia Art Gallery, Vancouver, Canada', '2024|<i>A Whimsical Dance of Porcelain</i>, The Fifty Fifty Arts Collective, Victoria, Canada', '2023|<i>Super Safe</i>, This Gallery, Vancouver, Canada', '2021|<i>The Encounter Calms Her Down</i>, Slice of Life Gallery, Vancouver, Canada']),
  ('Group exhibitions', ['2026|<i>Porzellan im Fokus: 280 Jahre HPM</i>, Höchster Porzellan-Manufaktur, Frankfurt am Main, Germany', '2026|XVII Bienal Internacional de Cerámica de Manises, Valencia, Spain', '2025–27|<i>Dimensions</i>, Victoria and Albert Museum, London, UK', '2025|Perspectives Triennial, Cultural Center of Andenne, Belgium', '2025|Craft Awards Exhibition, Craft Ontario, Toronto, Canada', '2025|Residency Exhibition, Canadian Clay and Glass Gallery, Waterloo, Canada', '2025|<i>Calisse de Goblet</i>, Entretemps Gallery, Montréal, Canada', '2025|<i>Maybe Mirror</i>, M.O.L.D. Gallery, Vancouver, Canada', '2025|Group Exhibition, Lilburn Art Gallery, Vancouver, Canada', '2025|Slice of Life Collective Show, Slice of Life Gallery, Vancouver, Canada', '2024|Slice of Life Collective Show, Slice of Life Gallery, Vancouver, Canada', "2024|Special Exhibition: Suzhou Alley Women's Mural, Richmond Public Library, Brighouse Branch, Richmond, Canada", '2024|Get Lucky Art Show, 312 Main, Vancouver, Canada', '2023|<i>LIFE = ABSURD</i>, This Gallery, Vancouver, Canada', '2023|Winter Art Market, This Gallery, Vancouver, Canada', '2022|Tropical Cafe: Centre A Holiday Art Market, Centre A, Vancouver, Canada', '2022|Art Auction Fundraiser for Working Gear, This Gallery, Vancouver, Canada', '2020|Vancouver Mural Festival Online Exhibition, Vancouver, Canada', '2019|Vancouver Mural Festival Group Show, Vancouver, Canada', '2018|International Ceramic Art Competition, Blue Line Arts, Roseville, CA, USA', '2018|10x10x10xTieton, Tieton Arts & Humanities, Tieton, WA, USA', '2018|<i>Living Mark</i>, Verum Ultimum Gallery, Portland, OR, USA', '2018|Footprint Biennial, Center for Contemporary Printmaking, Norwalk, CT, USA', '2018|<i>Pressure Points</i>, M. Rosetta Hunter Art Gallery, Seattle, WA, USA', '2017|Vancouver Mural Festival, Burrard Arts Foundation, Vancouver, Canada', '2017|Sunday Afternoon in the Park, Vancouver Mural Festival, Vancouver, Canada', '2017|Art Battle International, Vancouver, Canada', "2015|Applied Arts Winners' Exhibition, Ontario Science Centre, Toronto, Canada"]),
- ('Public art & community', ['2026|<i>Axolotl</i>, kinetic illuminated lantern, Still Moon Moon Festival, Vancouver, Canada', '2020–25|Suzhou Alley Women\'s Mural, Dr. Sun Yat-Sen Classical Chinese Garden, Vancouver, Canada', '2023|Parade of Lost Souls, installation, Britannia Community Centre, Vancouver, Canada', '2020–22|Lantern installations, Still Moon Moon Festival, Vancouver, Canada', '2020|Sarah Ross House Community Mural Painting, Vancouver, Canada', '2017|Vancouver Mural Festival, Vancouver, Canada']),
- ('Press & publications', ['2026|<i>SKIDMARX</i>, anthology zine, Moniker Press Studio, Vancouver, Canada', '2025|Clay Spotlight feature, FUSION Magazine, Canada', '2020|<i>Confetti</i>, zine, Sicily, Italy'])]
+ ('Public art & community', ['2026|<i>Axolotl</i>, kinetic illuminated lantern, Still Moon Moon Festival, Vancouver, Canada', '2020–25|Suzhou Alley Women\'s Mural, Dr. Sun Yat-Sen Classical Chinese Garden, Vancouver, Canada', '2023|Parade of Lost Souls, installation, Britannia Community Centre, Vancouver, Canada', '2020–22|Lantern installations, Still Moon Moon Festival, Vancouver, Canada', '2020|Sarah Ross House Community Mural Painting, Vancouver, Canada', '2020|Mixed Gem Live Stream, Red Gate Arts Society, Vancouver, Canada', '2017|Vancouver Mural Festival, Vancouver, Canada']),
+ ('Press & publications', ['2026|<i>SKIDMARX</i>, anthology zine, Moniker Press Studio, Vancouver, Canada', '2025|Clay Spotlight feature, FUSION Magazine, Canada', '2021|2022 MAU (Makers Artists United) Calendar, Vancouver, Canada', '2020|<i>Confetti</i>, zine, Sicily, Italy', '2019|Moniker Press Annual Calendar, Vancouver, Canada', '2015|Little Lantern Cultural Magazine, Vancouver, Canada'])]
 
 # ---------------------------------------------------------------- pages
 def cut(w, cls=''):
@@ -180,7 +184,8 @@ gallery('sculpture/minor-discomfort/', 'Minor Discomfort', 'sculpture', 'Sculptu
         folder('00-Homepage', 8, 33), credit='Supported by the Canada Council for the Arts.')
 gallery('sculpture/earlier-work/', 'Earlier Work', 'sculpture', 'Sculpture and installation, 2021 to 2023', [], folder('01-Ceramic-Sculptures'))
 gallery('sculpture/functional-ceramics/', 'Functional Ceramics', 'sculpture', 'Cups, vessels and objects',
-        ['Ceramics made for the table: mugs, cups, teapots, vases and candle holders, first taken to coffee shops, restaurants and dessert stores to test the boundary between everyday food ware and art.'], folder('02-Functional-Ceramics'))
+        ['Ceramics made for the table: mugs, cups, teapots, vases and candle holders, first taken to coffee shops, restaurants and dessert stores to test the boundary between everyday food ware and art.'], folder('02-Functional-Ceramics'),
+        extra='<div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DDVJZ1mTpRm/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DDVJZ1mTpRm/">Watch on Instagram</a></blockquote><script async src="https://www.instagram.com/embed.js"></script></div>')
 gallery('print-digital/printmaking/', 'Printmaking', 'print', 'Monotype, linocut, woodblock, etching', [], folder('03-Printmaking'))
 gallery('print-digital/illustration/', 'Illustration', 'print', 'Digital illustration', [], folder('04-Illustration'))
 gallery('print-digital/one-hundred-dogs/', 'One Hundred Dogs', 'print', 'One hundred dogs in my neighbourhood', [], folder('05-One-Hundred-Dogs'))
@@ -196,6 +201,17 @@ def cvsec(t, xs):
     return f'<section><h2 class="kicker">{E(t)}</h2><ul class="cvlist">' + ''.join(f'<li><b>{y}</b><span>{x}</span></li>' for y, x in (i.split('|') for i in xs)) + '</ul></section>'
 page('cv/', 'CV | Mengya Zhao', 'cv', '<div class="intro"><h1>CV</h1></div><div class="cv"><div>' + ''.join(cvsec(*s) for s in CV[:5]) + '</div><div>' + ''.join(cvsec(*s) for s in CV[5:]) + '</div></div>')
 
+def redirect(old, new):
+    R = '../' * (old.count('/') + 1)
+    write(old + '/index.html', f'<!doctype html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url={R}{new}"><link rel="canonical" href="{SITE}{new}"><p><a href="{R}{new}">This page has moved.</a></p>')
+for old, new in [('new-page-2', 'sculpture/earlier-work/'), ('new-page-4', 'sculpture/functional-ceramics/'), ('printmaking', 'print-digital/printmaking/'), ('illustration', 'print-digital/illustration/'),
+                 ('100dogsinmyneighbourhood', 'print-digital/one-hundred-dogs/'), ('craft', 'print-digital/paper/'), ('collage', 'print-digital/digital-collage/'), ('photography', ''), ('sketches', ''),
+                 ('contact', 'about/'), ('contact-1', 'about/')]:
+    redirect(old, new)
+write('404.html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Mengya Zhao</title><body style="margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px;background:#F6E7A1;color:#18181A;font:17px/1.5 system-ui,sans-serif"><h1 style="margin:0 0 12px;font-size:clamp(40px,9vw,96px);line-height:.95;letter-spacing:-.04em;color:#2437A8">Not here.</h1><p style="margin:0 0 20px">This page has moved or never existed.</p><p style="margin:0"><a href="/" style="color:#2437A8;font-weight:700">Go to the home page</a></p></body></html>')
+write('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F3D250"/><path d="M14 46V18h8l10 16 10-16h8v28h-8V32l-10 15-10-15v14z" fill="#2437A8"/></svg>')
+write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in PAGES) + '</urlset>')
+write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
 write('style.css', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css'), encoding='utf-8').read())
 write('.nojekyll', '')
 n = sum(len(f) for _, _, f in os.walk(OUT)); size = sum(os.path.getsize(os.path.join(d, x)) for d, _, f in os.walk(OUT) for x in f)
