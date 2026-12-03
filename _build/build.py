@@ -112,8 +112,8 @@ def figs(items, cls='grid'):
         out.append(f'<figure><a href="{{R}}img/{key}.jpg"><img src="{{R}}img/{key}-t.jpg" width="{w}" height="{h}" loading="lazy" alt="{E(c) if c else "Artwork by Mengya Zhao"}"></a>' + (f'<figcaption>{E(c)}</figcaption>' if c else '') + '</figure>')
     out.append('</section>'); return '\n'.join(out)
 
-def gallery(path, title, sec, kicker, intro, items, credit=None, extra=''):
-    body = f'<div class="intro"><p class="kicker">{E(kicker)}</p><h1>{E(title)}</h1>' + ''.join(f'<p>{p}</p>' for p in intro) + (f'<p class="credit">{credit}</p>' if credit else '') + '</div>' + extra + figs(items)
+def gallery(path, title, sec, kicker, intro, items, credit=None, extra='', numbered=False):
+    body = f'<div class="intro"><p class="kicker">{E(kicker)}</p><h1>{E(title)}</h1>' + ''.join(f'<p>{p}</p>' for p in intro) + (f'<p class="credit">{credit}</p>' if credit else '') + '</div>' + extra + figs(items, 'grid numbered' if numbered else 'grid')
     page(path, f'{title} | Mengya Zhao', sec, body)
 
 # ---------------------------------------------------------------- content
@@ -181,10 +181,10 @@ for i, w in enumerate(WORKS):
 
 gallery('sculpture/minor-discomfort/', 'Minor Discomfort', 'sculpture', 'Sculpture, 2023 to 2025',
         ['The small daily frictions too slight to complain about and too persistent to forget. A conversation half heard. A joke that arrives a second late. A room arranged for someone else. Alone, each moment is trivial. Together, they decide who moves through public life with ease and who is always quietly adjusting.'],
-        folder('00-Homepage', 8, 33), credit='Supported by the Canada Council for the Arts.')
-gallery('sculpture/earlier-work/', 'Earlier Work', 'sculpture', 'Sculpture and installation, 2021 to 2023', [], folder('01-Ceramic-Sculptures'))
+        folder('00-Homepage', 8, 33), credit='Supported by the Canada Council for the Arts.', numbered=True)
+gallery('sculpture/earlier-work/', 'Earlier Work', 'sculpture', 'Sculpture and installation, 2021 to 2023', [], folder('01-Ceramic-Sculptures'), numbered=True)
 gallery('sculpture/functional-ceramics/', 'Functional Ceramics', 'sculpture', 'Cups, vessels and objects',
-        ['Ceramics made for the table: mugs, cups, teapots, vases and candle holders, first taken to coffee shops, restaurants and dessert stores to test the boundary between everyday food ware and art.'], folder('02-Functional-Ceramics'),
+        ['Ceramics made for the table: mugs, cups, teapots, vases and candle holders, first taken to coffee shops, restaurants and dessert stores to test the boundary between everyday food ware and art.'], folder('02-Functional-Ceramics'), numbered=True,
         extra='<div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DDVJZ1mTpRm/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DDVJZ1mTpRm/">Watch on Instagram</a></blockquote><script async src="https://www.instagram.com/embed.js"></script></div>')
 gallery('print-digital/printmaking/', 'Printmaking', 'print', 'Monotype, linocut, woodblock, etching', [], folder('03-Printmaking'))
 gallery('print-digital/illustration/', 'Illustration', 'print', 'Digital illustration', [], folder('04-Illustration'))

@@ -74,3 +74,4 @@ main .links{font-size:18px}.next{color:var(--blue)}
 .rule{border-top:1.5px solid var(--ink);padding-top:16px;margin:0}
 @media (max-width:640px){.top{padding-top:12px}.name{font-size:26px}.top nav{font-size:16px;gap:0 18px}.fade{height:90px}}
 .ig{max-width:420px}.ig iframe{max-width:100%!important;min-width:0!important}
+.numbered{counter-reset:n}.numbered figure{counter-increment:n;position:relative}.numbered figure::before{content:counter(n);position:absolute;left:8px;top:8px;z-index:1;background:#2437A8;color:#fff;font:700 14px/1 'Inter',sans-serif;padding:6px 9px;border-radius:99px}
