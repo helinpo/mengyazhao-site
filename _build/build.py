@@ -117,7 +117,7 @@ def page(path, title, sec, body, home=False):
 import unicodedata
 JUNK = re.compile(r"^(\d{3}|FullSizeRender.*|Screen Shot.*|image|design|shoe|playground|luojizao|articure1|mengya ceramic|installation mengya|mengya installation ceramic|mengya negroni|作.*|[\d ]+[0-9a-f]{6,}|safdfgjgk|sdgfk|sdg +ajjhlllll|sdfh yhkfi;|sfh dg ghk|sddfghfgjk +ghkl|sahgkkl)$", re.I)
 KEEP = {'Spring', 'Summer', 'Sake Cup', 'Stars. Monotype.'}
-FIX = {'mengya-icmino-2': 'Candle Holder with Lid', 'blue pea mug image': 'Blue Pea Mug', 'sake sushi mug': 'Sake Sushi Mug', 'mengya sake cup': 'Sake Cup',
+FIX = {'mengya-icmino-2': 'Candle Holder with Lid', 'mengya negroni': 'Cup', 'blue pea mug image': 'Blue Pea Mug', 'sake sushi mug': 'Sake Sushi Mug', 'mengya sake cup': 'Sake Cup',
        'dessert cup': 'Dessert Cup', 'coffee cup blue': 'Coffee Cup', 'mengya mug3 with lid': 'Mug with Lid', 'Rabbit Face copy': 'Rabbit Face',
        'Excus(h)e Me 2025  Porcelain Wire  40x34x45cm': 'Excus(h)e Me, 40 × 34 × 45 cm, porcelain and wire, 2025', 'Homecoming 1.Linocut..': 'Homecoming 1. Linocut.',
        'Mosquito.2016.': 'Mosquito. 2016.', 'Wine Mug/ Cocktail Mug': 'Wine Mug / Cocktail Mug'}
@@ -127,6 +127,7 @@ def tidy(c):
     if c not in KEEP and JUNK.match(c): return ''
     c = re.sub(r'\s*\(\s*SOLD\s*\)', '', c, flags=re.I)
     c = re.sub(r'\*Might replace to a new version', '', c)
+    c = re.sub(r'\s*\(\s*on display at[^)]*\)', '', c, flags=re.I)
     c = c.replace('Linoieum', 'Linoleum').replace('incense Burner / Candle holder', 'Incense Burner / Candle Holder').replace('Mother goddess', 'Mother Goddess')
     c = re.sub(r'\)(?=[A-Z])', ') ', c); c = re.sub(r'\s+([,.])(?=\s|$)', r'\1', c); c = re.sub(r'\(\s+', '(', c); c = re.sub(r'\s{2,}', ' ', c)
     return c.strip().rstrip(',').strip()
