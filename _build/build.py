@@ -246,5 +246,6 @@ write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http:
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
 write('style.css', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css'), encoding='utf-8').read())
 write('.nojekyll', '')
+write('CNAME', 'www.mengyazhao.com\n')
 n = sum(len(f) for _, _, f in os.walk(OUT)); size = sum(os.path.getsize(os.path.join(d, x)) for d, _, f in os.walk(OUT) for x in f)
 print(f'{n} files, {size/1e6:.0f} MB')
