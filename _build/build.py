@@ -100,10 +100,9 @@ def page(path, title, sec, body, home=False):
     depth = path.count('/'); R = '../' * depth; PAGES.append(path)
     head = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(DESC)}">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="icon" href="{R}favicon.svg" type="image/svg+xml"><link rel="canonical" href="{SITE}{path}">
+<link rel="icon" href="{R}favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="{R}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png"><link rel="preload" href="{R}fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(DESC)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}img/cop-the-robber-bridegroom.jpg">
-<link href="{FONT}" rel="stylesheet"><link rel="stylesheet" href="{R}style.css"></head>'''
+<link rel="stylesheet" href="{R}style.css"></head>'''
     if home:
         write(path + 'index.html', head + f'<body class="home">{body.replace("{R}", R)}</body></html>'); return
     nav = ''.join(f'<a href="{R}{h}"{" aria-current=\"page\"" if k == sec else ""}>{E(l)}</a>' for k, l, h in NAV) + f'<a href="mailto:{EMAIL}">Email</a>'
@@ -240,6 +239,7 @@ CAPS['12-CCGG/03_Wonderland Ox.jpg'] = 'Wonderland Ox, 13 × 11 × 23 cm, 2025'
 CAPS['12-CCGG/04_Amphibian Swirl.jpg'] = 'Amphibian Swirl, 11 × 14 × 19 cm, stoneware, 2025'
 CAPS['00-Homepage/016_Softly, We Vanish 3.jpg'] = 'Softly, We Vanish, 25 × 43 × 41 cm, stoneware and porcelain, 2025'
 CAPS['00-Homepage/020_IMG_5303 2.jpg'] = 'Glitch Ritual, 29 × 33 × 42 cm, stoneware, 2025'
+for _n in ('010_MS__T8A9996.jpg', '014_MS__T8A0001.jpg', '025_MS__T8A0112.jpg'): CAPS['00-Homepage/' + _n] = 'Photo: Marie Schwarze'
 MD_ITEMS = pick('00-Homepage', [5]) + folder('00-Homepage', 8, 33, skip=set(MD_TO_EARLIER + MD_TO_FUNCTIONAL))
 def _md_insert(anchor, rel, before=False):
     i = next(n for n, r in enumerate(MD_ITEMS) if anchor in r); MD_ITEMS.insert(i if before else i + 1, rel)
@@ -286,7 +286,12 @@ for old, new in [('new-page-2', 'sculpture/earlier-work/'), ('new-page-4', 'scul
                  ('contact', 'about/'), ('contact-1', 'about/')]:
     redirect(old, new)
 write('404.html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Mengya Zhao</title><body style="margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px;background:#F6E7A1;color:#18181A;font:17px/1.5 system-ui,sans-serif"><h1 style="margin:0 0 12px;font-size:clamp(40px,9vw,96px);line-height:.95;letter-spacing:-.04em;color:#2437A8">Not here.</h1><p style="margin:0 0 20px">This page has moved or never existed.</p><p style="margin:0"><a href="/" style="color:#2437A8;font-weight:700">Go to the home page</a></p></body></html>')
-write('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#F3D250"/><path d="M14 46V18h8l10 16 10-16h8v28h-8V32l-10 15-10-15v14z" fill="#2437A8"/></svg>')
+_here = os.path.dirname(os.path.abspath(__file__))
+write('favicon.svg', open(os.path.join(_here, 'favicon.svg'), encoding='utf-8').read())
+import shutil
+for _f in ('favicon.ico', 'apple-touch-icon.png'): shutil.copyfile(os.path.join(_here, _f), os.path.join(OUT, _f))
+os.makedirs(os.path.join(OUT, 'fonts'), exist_ok=True)
+for _f in os.listdir(os.path.join(_here, 'fonts')): shutil.copyfile(os.path.join(_here, 'fonts', _f), os.path.join(OUT, 'fonts', _f))
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in PAGES) + '</urlset>')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
 write('style.css', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css'), encoding='utf-8').read())
