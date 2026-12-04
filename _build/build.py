@@ -232,8 +232,9 @@ REEL_JS = "<script>(function(){var v=document.querySelectorAll('.reel video');va
 REEL = ('<section class="reel" aria-label="Videos of the cups in use">' + ''.join(
     f'<video muted loop playsinline preload="none" poster="{{R}}video/{k}.jpg" width="{_vdim(k)[0]}" height="{_vdim(k)[1]}" src="{{R}}video/{k}.mp4" aria-label="A barista makes a drink in a ceramic cup by Mengya Zhao"></video>' for k in VID) + '</section>' + REEL_JS) if VID else ''
 # works documented at the Canadian Clay and Glass Gallery residency, 2025
-CAPS['12-CCGG/01_Warrior front.jpg'] = CAPS['00-Homepage/008_IMG_4334.jpg'] = 'Warrior, 41 × 37 × 24 cm, stoneware, porcelain and wire, 2025'
-CAPS['00-Homepage/008_IMG_4334.jpg'] = 'Warrior, back view'
+CAPS['12-CCGG/01_Warrior front.jpg'] = CAPS['00-Homepage/008_IMG_4334.jpg'] = 'How I Stand, 41 × 37 × 24 cm, stoneware, porcelain and wire, 2025'
+CAPS['00-Homepage/008_IMG_4334.jpg'] = 'How I Stand, back view'
+CAPS['00-Homepage/012_Where Dust Learns to Bloom 4.jpg'] = 'From Stardust to Lush Sprouts, 17 × 43 × 46 cm, stoneware, porcelain and wire, 2025'
 CAPS['12-CCGG/02_Rowing in Place.jpg'] = 'Rowing in Place, 37 × 48 × 52 cm, stoneware and wire, 2025'
 CAPS['12-CCGG/03_Wonderland Ox.jpg'] = 'Wonderland Ox, 13 × 11 × 23 cm, 2025'
 CAPS['12-CCGG/04_Amphibian Swirl.jpg'] = 'Amphibian Swirl, 11 × 14 × 19 cm, stoneware, 2025'
