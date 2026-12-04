@@ -179,13 +179,20 @@ for i, w in enumerate(WORKS):
          f'<p class="crumb"><a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing</a> / {i+1:02d} of {len(WORKS):02d}</p><div class="work"><a href="{{R}}img/{w["key"]}.jpg"><img src="{{R}}img/{w["key"]}.jpg" alt="{E(w["title"])}, ceramic sculpture by Mengya Zhao"></a><div><h1>{E(w["title"])}</h1><dl>' +
          ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows) + f'</dl><p class="links wide"><a href="{{R}}sculpture/the-cost-of-passing/">All works</a><a class="next" href="{{R}}sculpture/the-cost-of-passing/{nxt["slug"]}/">Next: {E(nxt["title"])}</a></p></div></div>')
 
+VDIR = os.path.join(OUT, 'video')
+VID = sorted(f[:-4] for f in os.listdir(VDIR) if f.endswith('.mp4')) if os.path.isdir(VDIR) else []
+def _vdim(k):
+    with Image.open(os.path.join(VDIR, k + '.jpg')) as im: return im.size
+REEL_JS = "<script>(function(){var v=document.querySelectorAll('.reel video');var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(still||!('IntersectionObserver' in window)){v.forEach(function(x){x.controls=true});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch){p.catch(function(){e.target.controls=true})}}else{e.target.pause()}})},{threshold:0.4});v.forEach(function(x){o.observe(x)})})();</script>"
+REEL = ('<section class="reel" aria-label="Videos of the cups in use">' + ''.join(
+    f'<video muted loop playsinline preload="none" poster="{{R}}video/{k}.jpg" width="{_vdim(k)[0]}" height="{_vdim(k)[1]}" src="{{R}}video/{k}.mp4" aria-label="A barista makes a drink in a ceramic cup by Mengya Zhao"></video>' for k in VID) + '</section>' + REEL_JS) if VID else ''
 gallery('sculpture/minor-discomfort/', 'Minor Discomfort', 'sculpture', 'Sculpture, 2023 to 2025',
         ['The small daily frictions too slight to complain about and too persistent to forget. A conversation half heard. A joke that arrives a second late. A room arranged for someone else. Alone, each moment is trivial. Together, they decide who moves through public life with ease and who is always quietly adjusting.'],
         folder('00-Homepage', 8, 33), credit='Supported by the Canada Council for the Arts.', numbered=True)
 gallery('sculpture/earlier-work/', 'Earlier Work', 'sculpture', 'Sculpture and installation, 2021 to 2023', [], folder('01-Ceramic-Sculptures'), numbered=True)
 gallery('sculpture/functional-ceramics/', 'Functional Ceramics', 'sculpture', 'Cups, vessels and objects',
         ['Ceramics made for the table: mugs, cups, teapots, vases and candle holders, first taken to coffee shops, restaurants and dessert stores to test the boundary between everyday food ware and art.'], folder('02-Functional-Ceramics'), numbered=True,
-        extra='<div class="ig"><blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/p/DDVJZ1mTpRm/" data-instgrm-version="14"><a href="https://www.instagram.com/p/DDVJZ1mTpRm/">Watch on Instagram</a></blockquote><script async src="https://www.instagram.com/embed.js"></script></div>')
+        extra=REEL)
 gallery('print-digital/printmaking/', 'Printmaking', 'print', 'Monotype, linocut, woodblock, etching', [], folder('03-Printmaking'))
 gallery('print-digital/illustration/', 'Illustration', 'print', 'Digital illustration', [], folder('04-Illustration'))
 gallery('print-digital/one-hundred-dogs/', 'One Hundred Dogs', 'print', 'One hundred dogs in my neighbourhood', [], folder('05-One-Hundred-Dogs'))
