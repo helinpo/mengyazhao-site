@@ -88,7 +88,7 @@ SUB = {'sculpture': [('The Cost of Passing', 'sculpture/the-cost-of-passing/'), 
        'print': [('Printmaking', 'print-digital/printmaking/'), ('Illustration', 'print-digital/illustration/'),
                  ('One Hundred Dogs', 'print-digital/one-hundred-dogs/'), ('Digital Collage', 'print-digital/digital-collage/'), ('Paper', 'print-digital/paper/')]}
 EMAIL, IG = 'inquiry@mengyazhao.com', 'https://www.instagram.com/mengyazhaoo/'
-DESC = 'Mengya Zhao is a Vancouver-based artist working in hand-built ceramic sculpture.'
+DESC = 'Mengya Zhao is a Vancouver-based multidisciplinary artist with a primary focus on ceramic sculpture.'
 SITE = 'https://www.mengyazhao.com/'
 PAGES = []
 
@@ -100,7 +100,7 @@ def page(path, title, sec, body, home=False):
     depth = path.count('/'); R = '../' * depth; PAGES.append(path)
     head = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(DESC)}">
-<link rel="icon" href="{R}favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="{R}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png"><link rel="preload" href="{R}fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="{SITE}{path}">
+<link rel="icon" href="{R}favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="{R}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png"><link rel="preload" href="{R}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(DESC)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}img/cop-the-robber-bridegroom.jpg">
 <link rel="stylesheet" href="{R}style.css"></head>'''
     if home:
@@ -164,7 +164,7 @@ for w in WORKS:
 
 COP_INTRO = ['<i>The Cost of Passing</i> rebuilds the fairy tales of the Brothers Grimm and Hans Christian Andersen, the two books Zhao read and remembers most from her childhood. Every tale she chooses turns on a voice that runs into trouble, and each one fails differently.',
  'The Little Mermaid trades her voice for legs. In The Wild Swans the voice is intact but sealed from inside. In The Singing Bone a dead man\'s voice returns only after a stranger carves his bone into the mouthpiece of a horn. The Goose Girl may tell the truth only to an iron stove. The bride in The Robber Bridegroom may describe a murder only by calling it a dream.']
-BIO = ['Mengya Zhao is a Vancouver-based artist, born in Sichuan, China, working in hand-built ceramic sculpture. Trained in animation and printmaking, she turned to clay in 2018. Her work examines voice: how people speak or stay silent, and what carries the words that go unsaid. Her current series, <i>The Cost of Passing</i>, rebuilds European fairy tales as studies of how a voice is traded, withheld, or allowed only in a permitted form.',
+BIO = ['Mengya Zhao is a Vancouver-based multidisciplinary artist, born in Sichuan, China, with a primary focus on ceramic sculpture. Trained in animation and printmaking, she turned to clay in 2018. Her work examines voice: how people speak or stay silent, and what carries the words that go unsaid. Her current series, <i>The Cost of Passing</i>, rebuilds European fairy tales as studies of how a voice is traded, withheld, or allowed only in a permitted form.',
  'Her work is held in the collections of the Victoria and Albert Museum, London, and the Museu de Ceràmica de Manises, Spain. She received the Craft Ontario Craft Award in 2025.']
 STATEMENT = ['I make hand-built ceramic sculptures about voice: how it is blocked, traded, withheld, or carried by something other than the speaker.',
  'I do not throw. I work slowly, in parts, and each piece is built around something that is not there: an edge, a rim, a place where a load-bearing element should be and is not.',
@@ -194,7 +194,7 @@ home = f'''<section class="band b1"><div class="hero"><nav class="big" aria-labe
 <section class="band b3"><h2>Print &amp; Digital</h2><div class="links wide">''' + ''.join(f'<a href="{{R}}{h}">{E(l)}</a>' for l, h in SUB['print']) + f'''</div></section><div class="fade f34"></div>
 <section class="band b4"><h2>Public Art</h2><p class="lead">The Suzhou Alley Women's Mural, the Vancouver Mural Festival, and lanterns for the Still Moon Moon Festival.</p><div class="links wide"><a href="{{R}}public-art/">See the projects</a></div></section><div class="fade f45"></div>
 <section class="band b5"><h2>About</h2><div class="row"><img class="me" src="{{R}}img/portrait-t.jpg" alt="Mengya Zhao in the studio" loading="lazy">
-<div><p class="lead">Mengya Zhao is a Vancouver-based artist working in hand-built ceramic sculpture. Her work examines voice: how people speak or stay silent, and what carries the words that go unsaid.</p>
+<div><p class="lead">Mengya Zhao is a Vancouver-based multidisciplinary artist with a primary focus on ceramic sculpture. Her work examines voice: how people speak or stay silent, and what carries the words that go unsaid.</p>
 <div class="links wide"><a href="{{R}}about/">Read more</a><a href="{{R}}cv/">CV</a><a href="mailto:{EMAIL}">Email</a><a href="{IG}">Instagram</a></div></div></div><p class="small rule">© Mengya Zhao</p></section>'''
 page('', 'Mengya Zhao | Ceramic sculpture', 'home', home, home=True)
 
