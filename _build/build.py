@@ -152,7 +152,7 @@ def gallery(path, title, sec, kicker, intro, items, credit=None, extra='', numbe
 # ---------------------------------------------------------------- content
 H = '00-Homepage/'
 WORKS = [
- dict(slug='the-little-mermaid', title='The Little Mermaid', src='Hans Christian Andersen', img=folder('00-Homepage', 6, 6)[0], materials='Stoneware, wire', size='23 × 48 × 42 cm', photo='Byron Dauncey'),
+ dict(slug='the-little-mermaid', title='The Little Mermaid', src='Hans Christian Andersen', img=folder('00-Homepage', 6, 6)[0], materials='Stoneware, wire', size='23 × 48 × 42 cm', photo='Byron Dauncey (first image)'),
  dict(slug='the-wild-swans', title='The Wild Swans', src='Hans Christian Andersen', img=folder('00-Homepage', 3, 3)[0], materials='Stoneware, porcelain, glaze, wire', size='36 × 43 × 38 cm'),
  dict(slug='the-singing-bone', title='The Singing Bone', src='Brothers Grimm', img=folder('00-Homepage', 4, 4)[0], materials='Stoneware, glaze, wire', size='33 × 46 × 40 cm'),
  dict(slug='the-goose-girl', title='The Goose Girl', src='Brothers Grimm', img=folder('00-Homepage', 2, 2)[0], materials='Stoneware, colour stains, glaze, wire', size='54 × 52 × 53 cm'),
