@@ -32,13 +32,23 @@ def cutout(rel, key):
     if os.path.exists(out): return
     im = _open(os.path.join(SRC, rel)); im.thumbnail((1500, 1500), Image.LANCZOS)
     a = np.asarray(im).astype(np.int16); mx, mn = a.max(2), a.min(2)
-    cand = (mx - mn < 17) & (mn > 186)
+    lum = a.mean(2); m1 = ndi.uniform_filter(lum, 7); lstd = np.sqrt(np.maximum(ndi.uniform_filter(lum * lum, 7) - m1 * m1, 0))
+    cand = ((mx - mn < 17) & (mn > 186)) | ((mx - mn < 14) & (mn > 150) & (lstd < 4.5))
     lab, _ = ndi.label(cand)
     border = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
     bg = ndi.binary_closing(np.isin(lab, border[border > 0]), iterations=3)
     fg = ndi.binary_opening(~bg, iterations=3)
     l2, n2 = ndi.label(fg); sizes = ndi.sum(fg, l2, range(1, n2 + 1))
     fg = ndi.binary_fill_holes(np.isin(l2, [i + 1 for i, s in enumerate(sizes) if s > 0.004 * fg.size]))
+    bgcol = np.median(a[bg], axis=0)
+    inner = fg & ~ndi.binary_dilation(~fg, iterations=2)
+    like = inner & (mx - mn < 18) & (mn > bgcol.min() - 80) & (lstd < 7)
+    hl, hn = ndi.label(ndi.binary_opening(like, iterations=1))
+    if hn:
+        idx = np.arange(1, hn + 1)
+        area = ndi.sum(np.ones_like(lum), hl, idx); sd = ndi.standard_deviation(lum, hl, idx)
+        holes = np.isin(hl, idx[(area >= 90) & (sd < 13)])
+        fg = fg & ~ndi.binary_dilation(holes, iterations=2)
     fg = ndi.binary_erosion(fg, iterations=2)
     alpha = Image.fromarray((fg * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6))
     o = im.convert('RGBA'); o.putalpha(alpha)
@@ -179,7 +189,7 @@ for i, w in enumerate(WORKS):
          f'<p class="crumb"><a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing</a> / {i+1:02d} of {len(WORKS):02d}</p><div class="work"><a href="{{R}}img/{w["key"]}.jpg"><img src="{{R}}img/{w["key"]}.jpg" alt="{E(w["title"])}, ceramic sculpture by Mengya Zhao"></a><div><h1>{E(w["title"])}</h1><dl>' +
          ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows) + f'</dl><p class="links wide"><a href="{{R}}sculpture/the-cost-of-passing/">All works</a><a class="next" href="{{R}}sculpture/the-cost-of-passing/{nxt["slug"]}/">Next: {E(nxt["title"])}</a></p></div></div>')
 
-MD_TO_EARLIER = [13, 15, 17, 19, 23, 26, 29]; MD_TO_FUNCTIONAL = [32]
+MD_TO_EARLIER = [13, 17, 19, 23, 26, 29]; MD_TO_FUNCTIONAL = [32]
 def pick(name, nums):
     return [x for n in nums for x in folder(name, n, n)]
 VDIR = os.path.join(OUT, 'video')
