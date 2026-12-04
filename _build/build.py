@@ -194,7 +194,7 @@ for _n in ('007_DSCF3020.jpg', '900_DSCF3022.jpg'): CAPS['00-Homepage/' + _n] = 
 def pick(name, nums):
     return [x for n in nums for x in folder(name, n, n)]
 VDIR = os.path.join(OUT, 'video')
-VID = sorted(f[:-4] for f in os.listdir(VDIR) if f.endswith('.mp4')) if os.path.isdir(VDIR) else []
+VID = sorted(f[:-4] for f in os.listdir(VDIR) if f.endswith('.mp4') and f.startswith('cup-')) if os.path.isdir(VDIR) else []
 def _vdim(k):
     with Image.open(os.path.join(VDIR, k + '.jpg')) as im: return im.size
 REEL_JS = "<script>(function(){var v=document.querySelectorAll('.reel video');var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(still||!('IntersectionObserver' in window)){v.forEach(function(x){x.controls=true});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch){p.catch(function(){e.target.controls=true})}}else{e.target.pause()}})},{threshold:0.4});v.forEach(function(x){o.observe(x)})})();</script>"
@@ -214,8 +214,15 @@ gallery('print-digital/digital-collage/', 'Digital Collage', 'print', 'Digital c
 gallery('print-digital/paper/', 'Paper', 'print', 'Paper works, 2016 to 2017', [], folder('06-Craft-Paper'))
 
 pub = [x for t, xs in CV if t.startswith('Public') for x in xs]
-page('public-art/', 'Public Art | Mengya Zhao', 'public', '<div class="intro"><p class="kicker">Murals, lanterns, installations</p><h1>Public Art</h1></div><ul class="cvlist wide">' +
-     ''.join(f'<li><b>{y}</b><span>{t}</span></li>' for y, t in (x.split('|') for x in pub)) + '</ul>')
+# documented projects: (year, title, line, [video keys], [image rels], video alt)
+PUB_MEDIA = [('2023', 'Parade of Lost Souls', 'Installation, Britannia Community Centre, Vancouver, Canada', ['public-parade-01'], [],
+              'Installation by Mengya Zhao for Parade of Lost Souls, standing among plants outside Britannia Community Centre')]
+def _pubproj(y, t, line, vids, imgs, alt):
+    v = ''.join(f'<video muted loop playsinline preload="none" poster="{{R}}video/{k}.jpg" width="{_vdim(k)[0]}" height="{_vdim(k)[1]}" src="{{R}}video/{k}.mp4" aria-label="{E(alt)}"></video>' for k in vids if os.path.exists(os.path.join(VDIR, k + '.mp4')))
+    return f'<section class="pubproj"><p class="kicker">{E(y)}</p><h2>{E(t)}</h2><p class="credit">{E(line)}</p>' + (f'<div class="reel">{v}</div>' if v else '') + (figs(imgs) if imgs else '') + '</section>'
+page('public-art/', 'Public Art | Mengya Zhao', 'public', '<div class="intro"><p class="kicker">Murals, lanterns, installations</p><h1>Public Art</h1></div>' +
+     ''.join(_pubproj(*x) for x in PUB_MEDIA) + '<h2 class="kicker">All projects</h2><ul class="cvlist wide">' +
+     ''.join(f'<li><b>{y}</b><span>{t}</span></li>' for y, t in (x.split('|') for x in pub)) + '</ul>' + REEL_JS)
 page('about/', 'About | Mengya Zhao', 'about', '<div class="about"><figure><img src="{R}img/portrait.jpg" alt="Mengya Zhao in the studio, smiling, wearing a blue hooded sweatshirt"><figcaption>Photo: Marie Schwarze</figcaption></figure><div><h1>About</h1><p class="credit">Mengya, pronounced MENG-ya. Based in Vancouver, Canada.</p>' +
      ''.join(f'<p>{p}</p>' for p in BIO) + '<p class="links wide"><a class="next" href="{R}cv/">Read the full CV</a></p></div></div>')
 def cvsec(t, xs):
