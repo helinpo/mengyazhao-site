@@ -216,7 +216,7 @@ pub = [x for t, xs in CV if t.startswith('Public') for x in xs]
 page('public-art/', 'Public Art | Mengya Zhao', 'public', '<div class="intro"><p class="kicker">Murals, lanterns, installations</p><h1>Public Art</h1></div><ul class="cvlist wide">' +
      ''.join(f'<li><b>{y}</b><span>{t}</span></li>' for y, t in (x.split('|') for x in pub)) + '</ul>')
 page('about/', 'About | Mengya Zhao', 'about', '<div class="about"><figure><img src="{R}img/portrait.jpg" alt="Mengya Zhao in the studio, smiling, wearing a blue hooded sweatshirt"><figcaption>Photo: Marie Schwarze</figcaption></figure><div><h1>About</h1><p class="credit">Mengya, pronounced MENG-ya. Based in Vancouver, Canada.</p>' +
-     ''.join(f'<p>{p}</p>' for p in BIO) + '<h2 class="kicker">Statement</h2>' + ''.join(f'<p>{p}</p>' for p in STATEMENT) + '<p class="links wide"><a class="next" href="{R}cv/">Read the full CV</a></p></div></div>')
+     ''.join(f'<p>{p}</p>' for p in BIO) + '<p class="links wide"><a class="next" href="{R}cv/">Read the full CV</a></p></div></div>')
 def cvsec(t, xs):
     return f'<section><h2 class="kicker">{E(t)}</h2><ul class="cvlist">' + ''.join(f'<li><b>{y}</b><span>{x}</span></li>' for y, x in (i.split('|') for i in xs)) + '</ul></section>'
 page('cv/', 'CV | Mengya Zhao', 'cv', '<div class="intro"><h1>CV</h1></div><div class="cv"><div>' + ''.join(cvsec(*s) for s in CV[:5]) + '</div><div>' + ''.join(cvsec(*s) for s in CV[5:]) + '</div></div>')
