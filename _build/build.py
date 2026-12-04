@@ -196,7 +196,7 @@ home = f'''<section class="band b1"><div class="hero"><nav class="big" aria-labe
 <section class="band b4"><h2>Public Art</h2><p class="lead">The Suzhou Alley Women's Mural, the Vancouver Mural Festival, and lanterns for the Still Moon Moon Festival.</p><div class="links wide"><a href="{{R}}public-art/">See the projects</a></div></section><div class="fade f45"></div>
 <section class="band b5"><h2>About</h2><div class="row"><img class="me" src="{{R}}img/portrait-t.jpg" alt="Mengya Zhao in the studio" loading="lazy">
 <div><p class="lead">Mengya Zhao is a Vancouver-based artist working in hand-built ceramic sculpture. Her work examines voice: how people speak or stay silent, and what carries the words that go unsaid.</p>
-<div class="links wide"><a href="{{R}}about/">Read more</a><a href="{{R}}cv/">CV</a><a href="mailto:{EMAIL}">Email</a><a href="{IG}">Instagram</a></div></div></div><p class="small rule">© Mengya Zhao</p></section>'''
+<div class="links wide"><a href="{{R}}about/">Read more</a><a href="{{R}}cv/">CV</a><a href="mailto:{EMAIL}">Email</a><a href="{IG}">Instagram</a></div></div></div><p class="small rule">© Mengya Zhao. Photos of <i>The Cost of Passing</i>: Byron Dauncey.</p></section>'''
 page('', 'Mengya Zhao | Ceramic sculpture', 'home', home, home=True)
 
 # series + works
@@ -204,9 +204,9 @@ tiles = ''.join(f'<a class="cut tile" href="{{R}}sculpture/the-cost-of-passing/{
 later = ''.join(f'<li><b>{n}</b><strong>{E(t)}</strong><small>{E(s)}</small></li>' for n, t, s in LATER)
 page('sculpture/the-cost-of-passing/', 'The Cost of Passing | Mengya Zhao', 'sculpture',
      '<div class="intro split"><div><p class="kicker">Sculpture, 2026 to now</p><h1>The Cost of Passing</h1></div><div>' + ''.join(f'<p>{p}</p>' for p in COP_INTRO) +
-     '<p class="credit">Supported by the Canada Council for the Arts.</p></div></div><section class="tiles">' + tiles + '</section><section class="later"><h2 class="kicker">Also in the series</h2><ul>' + later + '</ul></section>')
+     '<p class="credit">Supported by the Canada Council for the Arts.<br>Photos: Byron Dauncey.</p></div></div><section class="tiles">' + tiles + '</section><section class="later"><h2 class="kicker">Also in the series</h2><ul>' + later + '</ul></section>')
 for i, w in enumerate(WORKS):
-    rows = [('After', w['src']), ('Year', '2026')] + [(k.title(), w[k]) for k in ('materials', 'size') if w.get(k)] + ([('Photo', w['photo'])] if w.get('photo') else [])
+    rows = [('After', w['src']), ('Year', '2026')] + [(k.title(), w[k]) for k in ('materials', 'size') if w.get(k)] + [('Photo', 'Byron Dauncey')]
     nxt = WORKS[(i + 1) % len(WORKS)]
     vdir = os.path.join(SRC, '11-Views', w['slug'])
     vrels = [f'11-Views/{w["slug"]}/{f}' for f in sorted(os.listdir(vdir)) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))] if os.path.isdir(vdir) else []
