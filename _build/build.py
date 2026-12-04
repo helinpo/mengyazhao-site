@@ -215,7 +215,7 @@ gallery('print-digital/paper/', 'Paper', 'print', 'Paper works, 2016 to 2017', [
 
 pub = [x for t, xs in CV if t.startswith('Public') for x in xs]
 # documented projects: (year, title, line, [video keys], [image rels], video alt)
-PUB_MEDIA = [('2023', 'Parade of Lost Souls', 'Installation, Britannia Community Centre, Vancouver, Canada', ['public-parade-01'], [],
+PUB_MEDIA = [('2023', 'Parade of Lost Souls', 'Installation, Britannia Community Centre, Vancouver, Canada', ['public-parade-02', 'public-parade-01'], [],
               'Installation by Mengya Zhao for Parade of Lost Souls, standing among plants outside Britannia Community Centre')]
 def _pubproj(y, t, line, vids, imgs, alt):
     v = ''.join(f'<video muted loop playsinline preload="none" poster="{{R}}video/{k}.jpg" width="{_vdim(k)[0]}" height="{_vdim(k)[1]}" src="{{R}}video/{k}.mp4" aria-label="{E(alt)}"></video>' for k in vids if os.path.exists(os.path.join(VDIR, k + '.mp4')))
