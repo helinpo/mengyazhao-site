@@ -190,7 +190,7 @@ home = f'''<section class="band b1"><div class="hero"><nav class="big" aria-labe
 <div class="cluster">{cut(W['the-singing-bone'],'c1')}{cut(W['the-little-mermaid'],'c2')}{cut(W['the-goose-girl'],'c3')}{cut(W['the-wild-swans'],'c4')}{cut(W['the-robber-bridegroom'],'c5')}</div></div>
 <h1 class="giant">Mengya Zhao</h1><p class="small">Ceramic sculpture. Vancouver, Canada.</p></section><div class="fade f12"></div>
 <section class="band b2"><h2>Sculpture</h2><div class="row"><div class="links">
-<a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing <small>2026 to now</small></a><a href="{{R}}sculpture/minor-discomfort/">Minor Discomfort <small>2023 to 2025</small></a><a href="{{R}}sculpture/earlier-work/">Earlier Work <small>2021 to 2023</small></a><a href="{{R}}sculpture/functional-ceramics/">Functional Ceramics</a></div>
+<a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing <small>2026 to now</small></a><a href="{{R}}sculpture/minor-discomfort/">Minor Discomfort <small>2023 to 2026</small></a><a href="{{R}}sculpture/earlier-work/">Earlier Work <small>2021 to 2023</small></a><a href="{{R}}sculpture/functional-ceramics/">Functional Ceramics</a></div>
 <div class="trio">{cut(W['the-goose-girl'])}{cut(W['the-wild-swans'])}{cut(W['the-singing-bone'])}</div></div></section><div class="fade f23"></div>
 <section class="band b3"><h2>Print &amp; Digital</h2><div class="links wide">''' + ''.join(f'<a href="{{R}}{h}">{E(l)}</a>' for l, h in SUB['print']) + f'''</div></section><div class="fade f34"></div>
 <section class="band b4"><h2>Public Art</h2><p class="lead">The Suzhou Alley Women's Mural, the Vancouver Mural Festival, and lanterns for the Still Moon Moon Festival.</p><div class="links wide"><a href="{{R}}public-art/">See the projects</a></div></section><div class="fade f45"></div>
@@ -220,6 +220,7 @@ for i, w in enumerate(WORKS):
          ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows) + f'</dl><p class="links wide"><a href="{{R}}sculpture/the-cost-of-passing/">All works</a><a class="next" href="{{R}}sculpture/the-cost-of-passing/{nxt["slug"]}/">Next: {E(nxt["title"])}</a></p></div></div>' + views)
 
 MD_TO_EARLIER = [13, 17, 19, 23, 26, 29]; MD_TO_FUNCTIONAL = [32]; LANTERN = [7, 900]
+CAPS['00-Homepage/005_W5A.jpg'] = 'I Imagine a Process of Continuous Slipping, 43 × 39 × 38 cm, stoneware, colour stains, recycled glazes, image transfer and wire, 2026. Photo: Byron Dauncey'
 for _n in ('007_DSCF3020.jpg', '900_DSCF3022.jpg'): CAPS['00-Homepage/' + _n] = 'Lantern, 2026'
 def pick(name, nums):
     return [x for n in nums for x in folder(name, n, n)]
@@ -230,9 +231,9 @@ def _vdim(k):
 REEL_JS = "<script>(function(){var v=document.querySelectorAll('.reel video');var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(still||!('IntersectionObserver' in window)){v.forEach(function(x){x.controls=true});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch){p.catch(function(){e.target.controls=true})}}else{e.target.pause()}})},{threshold:0.4});v.forEach(function(x){o.observe(x)})})();</script>"
 REEL = ('<section class="reel" aria-label="Videos of the cups in use">' + ''.join(
     f'<video muted loop playsinline preload="none" poster="{{R}}video/{k}.jpg" width="{_vdim(k)[0]}" height="{_vdim(k)[1]}" src="{{R}}video/{k}.mp4" aria-label="A barista makes a drink in a ceramic cup by Mengya Zhao"></video>' for k in VID) + '</section>' + REEL_JS) if VID else ''
-gallery('sculpture/minor-discomfort/', 'Minor Discomfort', 'sculpture', 'Sculpture, 2023 to 2025',
+gallery('sculpture/minor-discomfort/', 'Minor Discomfort', 'sculpture', 'Sculpture, 2023 to 2026',
         ['The small daily frictions too slight to complain about and too persistent to forget. A conversation half heard. A joke that arrives a second late. A room arranged for someone else. Alone, each moment is trivial. Together, they decide who moves through public life with ease and who is always quietly adjusting.'],
-        folder('00-Homepage', 8, 33, skip=set(MD_TO_EARLIER + MD_TO_FUNCTIONAL)), credit='Supported by the Canada Council for the Arts.', numbered=True)
+        pick('00-Homepage', [5]) + folder('00-Homepage', 8, 33, skip=set(MD_TO_EARLIER + MD_TO_FUNCTIONAL)), credit='Supported by the Canada Council for the Arts.', numbered=True)
 gallery('sculpture/earlier-work/', 'Earlier Work', 'sculpture', 'Sculpture and installation, 2021 to 2023', [], pick('00-Homepage', MD_TO_EARLIER) + folder('01-Ceramic-Sculptures'), numbered=True)
 gallery('sculpture/functional-ceramics/', 'Functional Ceramics', 'sculpture', 'Cups, vessels and objects',
         ['Ceramics made for the table: mugs, cups, teapots, vases and candle holders, first taken to coffee shops, restaurants and dessert stores to test the boundary between everyday food ware and art.'], pick('00-Homepage', LANTERN + MD_TO_FUNCTIONAL) + folder('02-Functional-Ceramics'), numbered=True,
