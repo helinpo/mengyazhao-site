@@ -79,3 +79,4 @@ main .links{font-size:18px}.next{color:var(--blue)}
 
 .pubproj{margin:8px 0 56px}.pubproj h2{margin:0 0 6px;font-size:clamp(28px,4.5vw,44px)}.pubproj .credit{margin:0 0 18px}.pubproj .kicker{color:var(--blue)}
 @media (max-width:700px){.pubproj .reel{flex-direction:column;align-items:flex-start;overflow:visible;padding-bottom:0}}
+.views{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:48px;align-items:start}.views figure{margin:0}.views img{width:100%;height:auto;display:block}

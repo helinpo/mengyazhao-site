@@ -208,9 +208,16 @@ page('sculpture/the-cost-of-passing/', 'The Cost of Passing | Mengya Zhao', 'scu
 for i, w in enumerate(WORKS):
     rows = [('After', w['src']), ('Year', '2026')] + [(k.title(), w[k]) for k in ('materials', 'size') if w.get(k)] + ([('Photo', w['photo'])] if w.get('photo') else [])
     nxt = WORKS[(i + 1) % len(WORKS)]
+    vdir = os.path.join(SRC, '11-Views', w['slug'])
+    vrels = [f'11-Views/{w["slug"]}/{f}' for f in sorted(os.listdir(vdir)) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))] if os.path.isdir(vdir) else []
+    views = ''
+    for n, rel in enumerate(vrels):
+        vk = f'cop-{w["slug"]}-view-{n + 2}'; vw, vh = web(rel, vk)
+        views += f'<figure><a href="{{R}}img/{vk}.jpg"><img src="{{R}}img/{vk}-t.jpg" width="{vw}" height="{vh}" loading="lazy" alt="{E(w["title"])}, view {n + 2}, ceramic sculpture by Mengya Zhao"></a></figure>'
+    if views: views = f'<section class="views">{views}</section>'
     page(f'sculpture/the-cost-of-passing/{w["slug"]}/', f'{w["title"]} | Mengya Zhao', 'sculpture',
          f'<p class="crumb"><a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing</a> / {i+1:02d} of {len(WORKS):02d}</p><div class="work"><a href="{{R}}img/{w["key"]}.jpg"><img src="{{R}}img/{w["key"]}.jpg" alt="{E(w["title"])}, ceramic sculpture by Mengya Zhao"></a><div><h1>{E(w["title"])}</h1><dl>' +
-         ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows) + f'</dl><p class="links wide"><a href="{{R}}sculpture/the-cost-of-passing/">All works</a><a class="next" href="{{R}}sculpture/the-cost-of-passing/{nxt["slug"]}/">Next: {E(nxt["title"])}</a></p></div></div>')
+         ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows) + f'</dl><p class="links wide"><a href="{{R}}sculpture/the-cost-of-passing/">All works</a><a class="next" href="{{R}}sculpture/the-cost-of-passing/{nxt["slug"]}/">Next: {E(nxt["title"])}</a></p></div></div>' + views)
 
 MD_TO_EARLIER = [13, 17, 19, 23, 26, 29]; MD_TO_FUNCTIONAL = [32]; LANTERN = [7, 900]
 for _n in ('007_DSCF3020.jpg', '900_DSCF3022.jpg'): CAPS['00-Homepage/' + _n] = 'Lantern, 2026'
