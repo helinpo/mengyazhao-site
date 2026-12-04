@@ -130,10 +130,10 @@ def gallery(path, title, sec, kicker, intro, items, credit=None, extra='', numbe
 H = '00-Homepage/'
 WORKS = [
  dict(slug='the-little-mermaid', title='The Little Mermaid', src='Hans Christian Andersen', img=folder('00-Homepage', 6, 6)[0], materials='Stoneware, wire', size='23 × 48 × 42 cm', photo='Byron Dauncey'),
- dict(slug='the-wild-swans', title='The Wild Swans', src='Hans Christian Andersen', img=folder('00-Homepage', 3, 3)[0]),
- dict(slug='the-singing-bone', title='The Singing Bone', src='Brothers Grimm', img=folder('00-Homepage', 4, 4)[0]),
- dict(slug='the-goose-girl', title='The Goose Girl', src='Brothers Grimm', img=folder('00-Homepage', 2, 2)[0]),
- dict(slug='the-robber-bridegroom', title='The Robber Bridegroom', src='Brothers Grimm', img=folder('00-Homepage', 1, 1)[0]),
+ dict(slug='the-wild-swans', title='The Wild Swans', src='Hans Christian Andersen', img=folder('00-Homepage', 3, 3)[0], materials='Stoneware, porcelain, glaze, wire', size='36 × 43 × 38 cm'),
+ dict(slug='the-singing-bone', title='The Singing Bone', src='Brothers Grimm', img=folder('00-Homepage', 4, 4)[0], materials='Stoneware, glaze, wire', size='33 × 46 × 40 cm'),
+ dict(slug='the-goose-girl', title='The Goose Girl', src='Brothers Grimm', img=folder('00-Homepage', 2, 2)[0], materials='Stoneware, colour stains, glaze, wire', size='54 × 52 × 53 cm'),
+ dict(slug='the-robber-bridegroom', title='The Robber Bridegroom', src='Brothers Grimm', img=folder('00-Homepage', 1, 1)[0], materials='Stoneware, glaze, wire', size='50 × 54 × 56 cm'),
 ]
 LATER = [('06', 'Jorinde and Joringel', 'Photographs to come'), ('07', 'Maiden Maleen', 'Photographs to come'), ('08', 'Brother and Sister', 'In the studio'),
          ('09', 'The Three Languages', 'In the studio'), ('10', 'Faithful John', 'In the studio')]
@@ -189,7 +189,8 @@ for i, w in enumerate(WORKS):
          f'<p class="crumb"><a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing</a> / {i+1:02d} of {len(WORKS):02d}</p><div class="work"><a href="{{R}}img/{w["key"]}.jpg"><img src="{{R}}img/{w["key"]}.jpg" alt="{E(w["title"])}, ceramic sculpture by Mengya Zhao"></a><div><h1>{E(w["title"])}</h1><dl>' +
          ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows) + f'</dl><p class="links wide"><a href="{{R}}sculpture/the-cost-of-passing/">All works</a><a class="next" href="{{R}}sculpture/the-cost-of-passing/{nxt["slug"]}/">Next: {E(nxt["title"])}</a></p></div></div>')
 
-MD_TO_EARLIER = [13, 17, 19, 23, 26, 29]; MD_TO_FUNCTIONAL = [32]
+MD_TO_EARLIER = [13, 17, 19, 23, 26, 29]; MD_TO_FUNCTIONAL = [32]; LANTERN = [7, 900]
+for _n in ('007_DSCF3020.jpg', '900_DSCF3022.jpg'): CAPS['00-Homepage/' + _n] = 'Lantern, 2026'
 def pick(name, nums):
     return [x for n in nums for x in folder(name, n, n)]
 VDIR = os.path.join(OUT, 'video')
@@ -204,7 +205,7 @@ gallery('sculpture/minor-discomfort/', 'Minor Discomfort', 'sculpture', 'Sculptu
         folder('00-Homepage', 8, 33, skip=set(MD_TO_EARLIER + MD_TO_FUNCTIONAL)), credit='Supported by the Canada Council for the Arts.', numbered=True)
 gallery('sculpture/earlier-work/', 'Earlier Work', 'sculpture', 'Sculpture and installation, 2021 to 2023', [], pick('00-Homepage', MD_TO_EARLIER) + folder('01-Ceramic-Sculptures'), numbered=True)
 gallery('sculpture/functional-ceramics/', 'Functional Ceramics', 'sculpture', 'Cups, vessels and objects',
-        ['Ceramics made for the table: mugs, cups, teapots, vases and candle holders, first taken to coffee shops, restaurants and dessert stores to test the boundary between everyday food ware and art.'], pick('00-Homepage', MD_TO_FUNCTIONAL) + folder('02-Functional-Ceramics'), numbered=True,
+        ['Ceramics made for the table: mugs, cups, teapots, vases and candle holders, first taken to coffee shops, restaurants and dessert stores to test the boundary between everyday food ware and art.'], pick('00-Homepage', LANTERN + MD_TO_FUNCTIONAL) + folder('02-Functional-Ceramics'), numbered=True,
         extra=REEL)
 gallery('print-digital/printmaking/', 'Printmaking', 'print', 'Monotype, linocut, woodblock, etching', [], folder('03-Printmaking'))
 gallery('print-digital/illustration/', 'Illustration', 'print', 'Digital illustration', [], folder('04-Illustration'))
