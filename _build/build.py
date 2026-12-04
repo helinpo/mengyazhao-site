@@ -231,9 +231,22 @@ def _vdim(k):
 REEL_JS = "<script>(function(){var v=document.querySelectorAll('.reel video');var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;if(still||!('IntersectionObserver' in window)){v.forEach(function(x){x.controls=true});return}var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=e.target.play();if(p&&p.catch){p.catch(function(){e.target.controls=true})}}else{e.target.pause()}})},{threshold:0.4});v.forEach(function(x){o.observe(x)})})();</script>"
 REEL = ('<section class="reel" aria-label="Videos of the cups in use">' + ''.join(
     f'<video muted loop playsinline preload="none" poster="{{R}}video/{k}.jpg" width="{_vdim(k)[0]}" height="{_vdim(k)[1]}" src="{{R}}video/{k}.mp4" aria-label="A barista makes a drink in a ceramic cup by Mengya Zhao"></video>' for k in VID) + '</section>' + REEL_JS) if VID else ''
+# works documented at the Canadian Clay and Glass Gallery residency, 2025
+CAPS['12-CCGG/01_Warrior front.jpg'] = CAPS['00-Homepage/008_IMG_4334.jpg'] = 'Warrior, 41 × 37 × 24 cm, stoneware, porcelain and wire, 2025'
+CAPS['00-Homepage/008_IMG_4334.jpg'] = 'Warrior, back view'
+CAPS['12-CCGG/02_Rowing in Place.jpg'] = 'Rowing in Place, 37 × 48 × 52 cm, stoneware and wire, 2025'
+CAPS['12-CCGG/03_Wonderland Ox.jpg'] = 'Wonderland Ox, 13 × 11 × 23 cm, 2025'
+CAPS['12-CCGG/04_Amphibian Swirl.jpg'] = 'Amphibian Swirl, 11 × 14 × 19 cm, stoneware, 2025'
+CAPS['00-Homepage/016_Softly, We Vanish 3.jpg'] = 'Softly, We Vanish, 25 × 43 × 41 cm, stoneware and porcelain, 2025'
+CAPS['00-Homepage/020_IMG_5303 2.jpg'] = 'Glitch Ritual, 29 × 33 × 42 cm, stoneware, 2025'
+MD_ITEMS = pick('00-Homepage', [5]) + folder('00-Homepage', 8, 33, skip=set(MD_TO_EARLIER + MD_TO_FUNCTIONAL))
+def _md_insert(anchor, rel, before=False):
+    i = next(n for n, r in enumerate(MD_ITEMS) if anchor in r); MD_ITEMS.insert(i if before else i + 1, rel)
+_md_insert('008_IMG_4334', '12-CCGG/01_Warrior front.jpg', before=True)
+for _r in ('12-CCGG/04_Amphibian Swirl.jpg', '12-CCGG/03_Wonderland Ox.jpg', '12-CCGG/02_Rowing in Place.jpg'): _md_insert('016_Softly', _r)
 gallery('sculpture/minor-discomfort/', 'Minor Discomfort', 'sculpture', 'Sculpture, 2023 to 2026',
         ['The small daily frictions too slight to complain about and too persistent to forget. A conversation half heard. A joke that arrives a second late. A room arranged for someone else. Alone, each moment is trivial. Together, they decide who moves through public life with ease and who is always quietly adjusting.'],
-        pick('00-Homepage', [5]) + folder('00-Homepage', 8, 33, skip=set(MD_TO_EARLIER + MD_TO_FUNCTIONAL)), credit='Supported by the Canada Council for the Arts.', numbered=True)
+        MD_ITEMS, credit='Supported by the Canada Council for the Arts.', numbered=True)
 gallery('sculpture/earlier-work/', 'Earlier Work', 'sculpture', 'Sculpture and installation, 2021 to 2023', [], pick('00-Homepage', MD_TO_EARLIER) + folder('01-Ceramic-Sculptures'), numbered=True)
 gallery('sculpture/functional-ceramics/', 'Functional Ceramics', 'sculpture', 'Cups, vessels and objects',
         ['Ceramics made for the table: mugs, cups, teapots, vases and candle holders, first taken to coffee shops, restaurants and dessert stores to test the boundary between everyday food ware and art.'], pick('00-Homepage', LANTERN + MD_TO_FUNCTIONAL) + folder('02-Functional-Ceramics'), numbered=True,
