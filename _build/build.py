@@ -215,7 +215,9 @@ gallery('print-digital/paper/', 'Paper', 'print', 'Paper works, 2016 to 2017', [
 
 pub = [x for t, xs in CV if t.startswith('Public') for x in xs]
 # documented projects: (year, title, line, [video keys], [image rels], video alt)
-PUB_MEDIA = [('2023', 'Parade of Lost Souls', 'Installation, Britannia Community Centre, Vancouver, Canada', ['public-parade-02', 'public-parade-01'], [],
+PUB_MEDIA = [('2026', 'Axolotl', 'Kinetic illuminated lantern, Still Moon Moon Festival, Vancouver, Canada', ['public-axolotl-01', 'public-axolotl-02'], [],
+              'Axolotl, an illuminated lantern by Mengya Zhao, glowing on a log among trees at night'),
+             ('2023', 'Parade of Lost Souls', 'Installation, Britannia Community Centre, Vancouver, Canada', ['public-parade-02', 'public-parade-01'], [],
               'Installation by Mengya Zhao for Parade of Lost Souls, standing among plants outside Britannia Community Centre'),
              ('2022', 'Lantern installations', 'Still Moon Moon Festival, Vancouver, Canada', ['public-lantern-2022-01'], [],
               'Lit lantern by Mengya Zhao hanging in a garden at night at the Still Moon Moon Festival')]
