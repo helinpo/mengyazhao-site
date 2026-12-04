@@ -89,6 +89,7 @@ SUB = {'sculpture': [('The Cost of Passing', 'sculpture/the-cost-of-passing/'), 
                  ('One Hundred Dogs', 'print-digital/one-hundred-dogs/'), ('Digital Collage', 'print-digital/digital-collage/'), ('Paper', 'print-digital/paper/')]}
 EMAIL, IG = 'inquiry@mengyazhao.com', 'https://www.instagram.com/mengyazhaoo/'
 LD = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mengya Zhao","url":"https://www.mengyazhao.com/","jobTitle":"Artist","description":"Multidisciplinary artist based in Vancouver, Canada, with a primary focus on ceramic sculpture.","knowsAbout":["Ceramic sculpture","Hand-built ceramics","Printmaking"],"homeLocation":{"@type":"Place","name":"Vancouver, British Columbia, Canada"},"sameAs":["https://www.instagram.com/mengyazhaoo/"],"image":"https://www.mengyazhao.com/img/cop-the-robber-bridegroom.jpg"}</script>'
+GSV = '<meta name="google-site-verification" content="yMjxFf4US1Cp-qFstnL_E4fCUndC6EJeBmaIDpo9GsY">'
 DESC = 'Mengya Zhao is a multidisciplinary artist based in Vancouver, Canada, with a primary focus on ceramic sculpture.'
 SITE = 'https://www.mengyazhao.com/'
 PAGES = []
@@ -103,7 +104,7 @@ def page(path, title, sec, body, home=False):
 <title>{E(title)}</title><meta name="description" content="{E(DESC)}">
 <link rel="icon" href="{R}favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="{R}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png"><link rel="preload" href="{R}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(DESC)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}img/cop-the-robber-bridegroom.jpg">
-<link rel="stylesheet" href="{R}style.css">{LD if path in ("", "about/") else ""}</head>'''
+<link rel="stylesheet" href="{R}style.css">{LD if path in ("", "about/") else ""}{GSV if path == "" else ""}</head>'''
     if home:
         write(path + 'index.html', head + f'<body class="home">{body.replace("{R}", R)}</body></html>'); return
     nav = ''.join(f'<a href="{R}{h}"{" aria-current=\"page\"" if k == sec else ""}>{E(l)}</a>' for k, l, h in NAV) + f'<a href="mailto:{EMAIL}">Email</a>'
