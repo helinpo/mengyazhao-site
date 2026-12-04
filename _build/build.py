@@ -196,7 +196,7 @@ home = f'''<section class="band b1"><div class="hero"><nav class="big" aria-labe
 <section class="band b4"><h2>Public Art</h2><p class="lead">The Suzhou Alley Women's Mural, the Vancouver Mural Festival, and lanterns for the Still Moon Moon Festival.</p><div class="links wide"><a href="{{R}}public-art/">See the projects</a></div></section><div class="fade f45"></div>
 <section class="band b5"><h2>About</h2><div class="row"><img class="me" src="{{R}}img/portrait-t.jpg" alt="Mengya Zhao in the studio" loading="lazy">
 <div><p class="lead">Mengya Zhao is a Vancouver-based artist working in hand-built ceramic sculpture. Her work examines voice: how people speak or stay silent, and what carries the words that go unsaid.</p>
-<div class="links wide"><a href="{{R}}about/">Read more</a><a href="{{R}}cv/">CV</a><a href="mailto:{EMAIL}">Email</a><a href="{IG}">Instagram</a></div></div></div><p class="small rule">© Mengya Zhao. Photos of <i>The Cost of Passing</i>: Byron Dauncey.</p></section>'''
+<div class="links wide"><a href="{{R}}about/">Read more</a><a href="{{R}}cv/">CV</a><a href="mailto:{EMAIL}">Email</a><a href="{IG}">Instagram</a></div></div></div><p class="small rule">© Mengya Zhao</p></section>'''
 page('', 'Mengya Zhao | Ceramic sculpture', 'home', home, home=True)
 
 # series + works
