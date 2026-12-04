@@ -61,7 +61,7 @@ with open(os.path.join(SRC, 'captions.csv'), encoding='utf-8-sig') as f:
         CAPS[r[2]] = r[3]
 
 CAMERA = re.compile(r'^(IMG_|DSCF|DSC_|MS__|HPM_|[0-9A-Fa-f]{8}-|\d+[_ ]?[A-Za-z]?$|\d+$|photo\d|mushroom\d|ceramic\d|character|illl|series\d|cover$|作业|W5A)')
-def caption(rel):
+def raw_caption(rel):
     fn = os.path.splitext(os.path.basename(rel))[0].split('_', 1)[1]
     c = (CAPS.get(rel) or '').strip()
     if c and os.path.splitext(c)[0] != fn and not re.search(r'\.(jpe?g|png|gif)$', c, re.I):
@@ -114,15 +114,37 @@ def page(path, title, sec, body, home=False):
 {sub}<main>{body.replace("{R}", R)}</main>
 <footer class="foot"><span>© Mengya Zhao</span><span><a href="mailto:{EMAIL}">{EMAIL}</a> <a href="{IG}">Instagram</a></span></footer></body></html>''')
 
+import unicodedata
+JUNK = re.compile(r"^(\d{3}|FullSizeRender.*|Screen Shot.*|image|design|shoe|playground|luojizao|articure1|mengya ceramic|installation mengya|mengya installation ceramic|mengya negroni|作.*|[\d ]+[0-9a-f]{6,}|safdfgjgk|sdgfk|sdg +ajjhlllll|sdfh yhkfi;|sfh dg ghk|sddfghfgjk +ghkl|sahgkkl)$", re.I)
+KEEP = {'Spring', 'Summer', 'Sake Cup', 'Stars. Monotype.'}
+FIX = {'mengya-icmino-2': 'Candle Holder with Lid', 'blue pea mug image': 'Blue Pea Mug', 'sake sushi mug': 'Sake Sushi Mug', 'mengya sake cup': 'Sake Cup',
+       'dessert cup': 'Dessert Cup', 'coffee cup blue': 'Coffee Cup', 'mengya mug3 with lid': 'Mug with Lid', 'Rabbit Face copy': 'Rabbit Face',
+       'Excus(h)e Me 2025  Porcelain Wire  40x34x45cm': 'Excus(h)e Me, 40 × 34 × 45 cm, porcelain and wire, 2025', 'Homecoming 1.Linocut..': 'Homecoming 1. Linocut.',
+       'Mosquito.2016.': 'Mosquito. 2016.', 'Wine Mug/ Cocktail Mug': 'Wine Mug / Cocktail Mug'}
+def tidy(c):
+    c = unicodedata.normalize('NFKC', c).strip()
+    if c in FIX: return FIX[c]
+    if c not in KEEP and JUNK.match(c): return ''
+    c = re.sub(r'\s*\(\s*SOLD\s*\)', '', c, flags=re.I)
+    c = re.sub(r'\*Might replace to a new version', '', c)
+    c = c.replace('Linoieum', 'Linoleum').replace('incense Burner / Candle holder', 'Incense Burner / Candle Holder').replace('Mother goddess', 'Mother Goddess')
+    c = re.sub(r'\)(?=[A-Z])', ') ', c); c = re.sub(r'\s+([,.])(?=\s|$)', r'\1', c); c = re.sub(r'\(\s+', '(', c); c = re.sub(r'\s{2,}', ' ', c)
+    return c.strip().rstrip(',').strip()
+CAPLOG = []; _CUR = ['']
+def caption(rel):
+    raw = raw_caption(rel); new = tidy(raw) if raw else ''
+    return new
+
 def figs(items, cls='grid'):
     out = [f'<section class="{cls}">']
     for i, rel in enumerate(items):
         key = re.sub(r'[^a-z0-9]+', '-', os.path.splitext(rel)[0].lower()).strip('-')[:60]
-        w, h = web(rel, key); c = caption(rel)
+        w, h = web(rel, key); c = caption(rel); CAPLOG.append((_CUR[0], i + 1, key, raw_caption(rel), c))
         out.append(f'<figure><a href="{{R}}img/{key}.jpg"><img src="{{R}}img/{key}-t.jpg" width="{w}" height="{h}" loading="lazy" alt="{E(c) if c else "Artwork by Mengya Zhao"}"></a>' + (f'<figcaption>{E(c)}</figcaption>' if c else '') + '</figure>')
     out.append('</section>'); return '\n'.join(out)
 
 def gallery(path, title, sec, kicker, intro, items, credit=None, extra='', numbered=False):
+    _CUR[0] = path
     body = f'<div class="intro"><p class="kicker">{E(kicker)}</p><h1>{E(title)}</h1>' + ''.join(f'<p>{p}</p>' for p in intro) + (f'<p class="credit">{credit}</p>' if credit else '') + '</div>' + extra + figs(items, 'grid numbered' if numbered else 'grid') + ("<script>if(/[?&]review/.test(location.search))document.documentElement.className+=' review'</script>" if numbered else '')
     page(path, f'{title} | Mengya Zhao', sec, body)
 
@@ -245,6 +267,8 @@ write('favicon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64
 write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + ''.join(f'<url><loc>{SITE}{p}</loc></url>' for p in PAGES) + '</urlset>')
 write('robots.txt', f'User-agent: *\nAllow: /\nSitemap: {SITE}sitemap.xml\n')
 write('style.css', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'style.css'), encoding='utf-8').read())
+import json
+json.dump(CAPLOG, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'caplog.json'), 'w', encoding='utf-8'), ensure_ascii=False)
 write('.nojekyll', '')
 write('CNAME', 'www.mengyazhao.com\n')
 n = sum(len(f) for _, _, f in os.walk(OUT)); size = sum(os.path.getsize(os.path.join(d, x)) for d, _, f in os.walk(OUT) for x in f)
