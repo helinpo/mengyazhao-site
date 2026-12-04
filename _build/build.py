@@ -123,7 +123,7 @@ def figs(items, cls='grid'):
     out.append('</section>'); return '\n'.join(out)
 
 def gallery(path, title, sec, kicker, intro, items, credit=None, extra='', numbered=False):
-    body = f'<div class="intro"><p class="kicker">{E(kicker)}</p><h1>{E(title)}</h1>' + ''.join(f'<p>{p}</p>' for p in intro) + (f'<p class="credit">{credit}</p>' if credit else '') + '</div>' + extra + figs(items, 'grid numbered' if numbered else 'grid')
+    body = f'<div class="intro"><p class="kicker">{E(kicker)}</p><h1>{E(title)}</h1>' + ''.join(f'<p>{p}</p>' for p in intro) + (f'<p class="credit">{credit}</p>' if credit else '') + '</div>' + extra + figs(items, 'grid numbered' if numbered else 'grid') + ("<script>if(/[?&]review/.test(location.search))document.documentElement.className+=' review'</script>" if numbered else '')
     page(path, f'{title} | Mengya Zhao', sec, body)
 
 # ---------------------------------------------------------------- content
