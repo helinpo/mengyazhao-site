@@ -140,7 +140,7 @@ LATER = [('06', 'Jorinde and Joringel', 'Photographs to come'), ('07', 'Maiden M
 for w in WORKS:
     w['key'] = 'cop-' + w['slug']; w['tw'], w['th'] = web(w['img'], w['key']); cutout(w['img'], w['key'])
 
-COP_INTRO = ['<i>The Cost of Passing</i> rebuilds the fairy tales of the Brothers Grimm and Hans Christian Andersen, the two books Zhao read most as a child in southwest China. Every tale she chooses turns on a voice that runs into trouble, and each one fails differently.',
+COP_INTRO = ['<i>The Cost of Passing</i> rebuilds the fairy tales of the Brothers Grimm and Hans Christian Andersen, the two books Zhao read and remembers most from her childhood. Every tale she chooses turns on a voice that runs into trouble, and each one fails differently.',
  'The Little Mermaid trades her voice for legs. In The Wild Swans the voice is intact but sealed from inside. In The Singing Bone a dead man\'s voice returns only after a stranger carves his bone into the mouthpiece of a horn. The Goose Girl may tell the truth only to an iron stove. The bride in The Robber Bridegroom may describe a murder only by calling it a dream.']
 BIO = ['Mengya Zhao is a Vancouver-based artist, born in Sichuan, China, working in hand-built ceramic sculpture. Trained in animation and printmaking, she turned to clay in 2018. Her work examines voice: how people speak or stay silent, and what carries the words that go unsaid. Her current series, <i>The Cost of Passing</i>, rebuilds European fairy tales as studies of how a voice is traded, withheld, or allowed only in a permitted form.',
  'Her work is held in the collections of the Victoria and Albert Museum, London, and the Museu de Ceràmica de Manises, Spain. She received the Craft Ontario Craft Award in 2025.']
