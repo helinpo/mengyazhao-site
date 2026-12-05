@@ -230,7 +230,7 @@ tiles = ''.join(f'<a class="cut tile" href="{{R}}sculpture/the-cost-of-passing/{
 later = ''.join(f'<li><b>{n}</b><strong>{E(t)}</strong><small>{E(s)}</small></li>' for n, t, s in LATER)
 page('sculpture/the-cost-of-passing/', 'The Cost of Passing | Mengya Zhao', 'sculpture',
      '<div class="intro split"><div><p class="kicker">Sculpture, 2026 to now</p><h1>The Cost of Passing</h1></div><div>' + ''.join(f'<p>{p}</p>' for p in COP_INTRO) +
-     '<p class="credit">Supported by the Canada Council for the Arts.<br>Photos: Byron Dauncey.</p></div></div><section class="tiles">' + tiles + '</section><section class="later"><h2 class="kicker">Also in the series</h2><ul>' + later + '</ul></section>')
+     '<p class="credit">Supported by the Canada Council for the Arts.</p></div></div><section class="tiles">' + tiles + '</section><section class="later"><h2 class="kicker">Also in the series</h2><ul>' + later + '</ul></section>')
 for i, w in enumerate(WORKS):
     rows = [('After', w['src']), ('Year', '2026')] + [(k.title(), w[k]) for k in ('materials', 'size') if w.get(k)] + [('Photo', 'Byron Dauncey')]
     nxt = WORKS[(i + 1) % len(WORKS)]
