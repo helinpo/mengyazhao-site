@@ -102,8 +102,10 @@ def page(path, title, sec, body, home=False):
     depth = path.count('/'); R = '../' * depth; PAGES.append(path)
     ser = 'cop' if path.startswith('sculpture/the-cost-of-passing/') else 'md' if path.startswith('sculpture/minor-discomfort/') else ''
     SF = {'cop': 'chokokutai-latin-400-normal.woff2', 'md': 'bitcount-grid-double-latin-wght-normal.woff2'}
-    pf = SF.get(ser) or (SF['cop'] if path == '' else '')
+    pf = SF.get(ser) or SF['cop']  # Chokokutai is used for the name on every page
+    if ser == 'md': pf = SF['md']
     pre = f'<link rel="preload" href="{R}fonts/{pf}" as="font" type="font/woff2" crossorigin>' if pf else ''
+    if ser == 'md': pre += f'<link rel="preload" href="{R}fonts/{SF["cop"]}" as="font" type="font/woff2" crossorigin>'
     pre += f'<link rel="preload" href="{R}fonts/syne-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
     head = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(DESC)}">

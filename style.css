@@ -93,3 +93,4 @@ main .links{font-size:17px;font-weight:500;letter-spacing:-.01em}.next{color:var
 .home .band h2{font-family:'Syne Mono',var(--hf);font-weight:400;letter-spacing:-.03em;font-size:clamp(30px,7.2vw,100px);line-height:1.05}
 .top nav{font-family:'Syne Mono','Inter',system-ui,sans-serif;font-weight:400;letter-spacing:-.02em}
 .s-public h1,.s-about h1,.s-cv h1{font-family:'Syne Mono',var(--hf);font-weight:400;letter-spacing:-.03em;font-size:clamp(34px,5.8vw,84px);line-height:1.05}
+.top .name{font-family:'Chokokutai',var(--hf);font-weight:400;font-size:27px;letter-spacing:0;line-height:1}
