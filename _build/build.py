@@ -214,7 +214,7 @@ home = f'''<section class="band b1"><div class="hero"><nav class="big" aria-labe
 <div class="cluster">{cut(W['the-singing-bone'],'c1')}{cut(W['the-little-mermaid'],'c2')}{cut(W['the-goose-girl'],'c3')}{cut(W['the-wild-swans'],'c4')}{cut(W['the-robber-bridegroom'],'c5')}</div></div>
 <h1 class="giant">Mengya Zhao</h1></section><div class="fade f12"></div>
 <section class="band b2"><h2>Sculpture</h2><div class="row"><div class="links">
-<a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing <small>2026 to now</small></a><a href="{{R}}sculpture/minor-discomfort/">Minor Discomfort <small>2023 to 2026</small></a><a href="{{R}}sculpture/earlier-work/">Earlier Work <small>2021 to 2023</small></a><a href="{{R}}sculpture/functional-ceramics/">Functional Ceramics</a></div>
+<a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing <small>2026 to now</small></a><a href="{{R}}sculpture/minor-discomfort/">Minor Discomfort <small>2024 to 2026</small></a><a href="{{R}}sculpture/earlier-work/">Earlier Work <small>2021 to 2023</small></a><a href="{{R}}sculpture/functional-ceramics/">Functional Ceramics</a></div>
 <div class="trio many">{HOMECUTS}</div></div></section><div class="fade f23"></div>
 <section class="band b3"><h2>Print &amp; Digital</h2><div class="row"><div class="links">''' + ''.join(f'<a href="{{R}}{h}">{E(l)}</a>' for l, h in SUB['print']) + f'''</div><div class="trio tall">{ILLCUTS}</div></div></section><div class="fade f34"></div>
 <section class="band b4"><h2>Public Art</h2><p class="lead">The Suzhou Alley Women's Mural, the Vancouver Mural Festival, and lanterns for the Still Moon Moon Festival.</p><div class="links wide"><a href="{{R}}public-art/">See the projects</a></div></section><div class="fade f45"></div>
@@ -289,7 +289,7 @@ MDW = [
  _mdw('the-waiting-season', 'The Waiting Season', '00-Homepage', 30, '2025'),
  _mdw('downward', 'Downward', '00-Homepage', 21, '2024'),
  _mdw('not-yet-at-rest', 'Not Yet at Rest', '00-Homepage', 9, '2025'),
- _mdw('minor-discomfort-wrist', 'Minor Discomfort: Wrist', '00-Homepage', 31),  # her words: "minor discomfort 之 手腕"; English title provisional
+ _mdw('minor-discomfort-wrist', 'Minor Discomfort: Wrist', '00-Homepage', 31, '2024'),  # her words: "minor discomfort 之 手腕"; English title provisional
  _mdw('wonderland-ox', 'Wonderland Ox', '12-CCGG', 3, '2025', '13 × 11 × 23 cm'),
  _mdw('amphibian-swirl', 'Amphibian Swirl', '12-CCGG', 4, '2025', '11 × 14 × 19 cm', 'Stoneware'),
 ]
@@ -303,7 +303,7 @@ mdtiles = ''.join(f'<a class="cut tile" href="{{R}}{_MDP}{w["slug"]}/"><img src=
 _CUR[0] = _MDP
 MD_STUDIO = [_one('00-Homepage', n) for n in (25, 10, 14, 22)]  # three by Marie Schwarze (captioned), one of her own
 page(_MDP, 'Minor Discomfort | Mengya Zhao', 'sculpture',
-     '<div class="intro"><p class="kicker">Sculpture, 2023 to 2026</p><h1>Minor Discomfort</h1>' + ''.join(f'<p>{p}</p>' for p in MD_INTRO) + '<p class="credit">Supported by the Canada Council for the Arts.</p></div>' +
+     '<div class="intro"><p class="kicker">Sculpture, 2024 to 2026</p><h1>Minor Discomfort</h1>' + ''.join(f'<p>{p}</p>' for p in MD_INTRO) + '<p class="credit">Supported by the Canada Council for the Arts.</p></div>' +
      '<section class="tiles even">' + mdtiles + '</section><section class="studio"><h2 class="kicker">In the studio</h2>' + figs(MD_STUDIO, 'grid rows') + '</section>')
 for i, w in enumerate(MDW):
     rows = [(k, v) for k, v in (('Year', w['year']), ('Materials', w['materials']), ('Size', w['size']), ('Collection', w['collection']), ('Photo', w['photo'])) if v]
