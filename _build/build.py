@@ -86,7 +86,7 @@ NAV = [('sculpture', 'Sculpture', 'sculpture/the-cost-of-passing/'), ('print', '
 SUB = {'sculpture': [('The Cost of Passing', 'sculpture/the-cost-of-passing/'), ('Minor Discomfort', 'sculpture/minor-discomfort/'),
                      ('Earlier Work', 'sculpture/earlier-work/'), ('Functional Ceramics', 'sculpture/functional-ceramics/')],
        'print': [('Printmaking', 'print-digital/printmaking/'), ('Illustration', 'print-digital/illustration/'),
-                 ('One Hundred Dogs', 'print-digital/one-hundred-dogs/'), ('Digital Collage', 'print-digital/digital-collage/'), ('Paper', 'print-digital/paper/')]}
+                 ('One Hundred Dogs', 'print-digital/one-hundred-dogs/'), ('Paper', 'print-digital/paper/')]}
 EMAIL, IG = 'inquiry@mengyazhao.com', 'https://www.instagram.com/mengyazhaoo/'
 LD = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mengya Zhao","url":"https://www.mengyazhao.com/","jobTitle":"Artist","description":"Multidisciplinary artist based in Vancouver, Canada, with a primary focus on ceramic sculpture.","knowsAbout":["Ceramic sculpture","Hand-built ceramics","Printmaking"],"homeLocation":{"@type":"Place","name":"Vancouver, British Columbia, Canada"},"sameAs":["https://www.instagram.com/mengyazhaoo/"],"image":"https://www.mengyazhao.com/img/cop-the-robber-bridegroom.jpg"}</script>'
 GSV = '<meta name="google-site-verification" content="yMjxFf4US1Cp-qFstnL_E4fCUndC6EJeBmaIDpo9GsY">'
@@ -160,7 +160,7 @@ def gallery(path, title, sec, kicker, intro, items, credit=None, extra='', numbe
 def _byn(folder_, nums): return {folder_ + '/' + f for f in os.listdir(os.path.join(SRC, folder_)) if int(f.split('_', 1)[0]) in nums}
 DROP = (_byn('02-Functional-Ceramics', {20, 25, 26, 27, 30, 31, 32, 35, 36, 37, 38, 39, 40, 41, 42, 53, 59, 61})
         | _byn('01-Ceramic-Sculptures', {5, 10, 11, 14, 16}) | _byn('00-Homepage', {26})
-        | _byn('05-One-Hundred-Dogs', {96}) | _byn('08-Digital-Collage', {16}))
+        | _byn('05-One-Hundred-Dogs', {96}))
 def _one(folder_, n): return next(iter(_byn(folder_, {n})))
 # ---------------------------------------------------------------- content
 H = '00-Homepage/'
@@ -240,7 +240,8 @@ for i, w in enumerate(WORKS):
          f'<p class="crumb"><a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing</a> / {i+1:02d} of {len(WORKS):02d}</p><div class="work"><a href="{{R}}img/{w["key"]}.jpg"><img src="{{R}}img/{w["key"]}.jpg" alt="{E(w["title"])}, ceramic sculpture by Mengya Zhao"></a><div><h1>{E(w["title"])}</h1><dl>' +
          ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows) + f'</dl><p class="links wide"><a href="{{R}}sculpture/the-cost-of-passing/">All works</a><a class="next" href="{{R}}sculpture/the-cost-of-passing/{nxt["slug"]}/">Next: {E(nxt["title"])}</a></p></div></div>' + views)
 
-MD_TO_EARLIER = [13, 17, 19, 23, 26, 29]; MD_TO_FUNCTIONAL = [32]; LANTERN = [7, 900]
+MD_TO_EARLIER = [17, 19, 23]  # 13, 26, 29 are 2025 works (she confirmed Dec 2026), back in Minor Discomfort
+MD_TO_FUNCTIONAL = [32]; LANTERN = [7, 900]
 CAPS[_one('02-Functional-Ceramics', 46)] = 'Cup'; CAPS[_one('02-Functional-Ceramics', 60)] = 'Coffee Cup'  # carried over from the dropped duplicate copies
 CAPS['00-Homepage/005_W5A.jpg'] = 'I Imagine a Process of Continuous Slipping, 43 × 39 × 38 cm, stoneware, colour stains, recycled glazes, image transfer and wire, 2026. Photo: Byron Dauncey'
 for _n in ('007_DSCF3020.jpg', '900_DSCF3022.jpg'): CAPS['00-Homepage/' + _n] = 'Lantern, 2026'
@@ -278,7 +279,7 @@ gallery('sculpture/functional-ceramics/', 'Functional Ceramics', 'sculpture', 'C
 gallery('print-digital/printmaking/', 'Printmaking', 'print', 'Monotype, linocut, woodblock, etching', [], folder('03-Printmaking'))
 gallery('print-digital/illustration/', 'Illustration', 'print', 'Digital illustration', [], folder('04-Illustration'))
 gallery('print-digital/one-hundred-dogs/', 'One Hundred Dogs', 'print', 'One hundred dogs in my neighbourhood', [], folder('05-One-Hundred-Dogs'))
-gallery('print-digital/digital-collage/', 'Digital Collage', 'print', 'Digital collage, 2016 to 2018', [], folder('08-Digital-Collage'))
+# Digital Collage section removed Dec 2026 at her request (unsure about rights in the source elements). Do not re-add.
 gallery('print-digital/paper/', 'Paper', 'print', 'Paper works, 2016 to 2017', [], folder('06-Craft-Paper'))
 
 pub = [x for t, xs in CV if t.startswith('Public') for x in xs]
@@ -305,7 +306,7 @@ def redirect(old, new):
     R = '../' * (old.count('/') + 1)
     write(old + '/index.html', f'<!doctype html><meta charset="utf-8"><title>Moved</title><meta http-equiv="refresh" content="0; url={R}{new}"><link rel="canonical" href="{SITE}{new}"><p><a href="{R}{new}">This page has moved.</a></p>')
 for old, new in [('new-page-2', 'sculpture/earlier-work/'), ('new-page-4', 'sculpture/functional-ceramics/'), ('printmaking', 'print-digital/printmaking/'), ('illustration', 'print-digital/illustration/'),
-                 ('100dogsinmyneighbourhood', 'print-digital/one-hundred-dogs/'), ('craft', 'print-digital/paper/'), ('collage', 'print-digital/digital-collage/'), ('photography', ''), ('sketches', ''),
+                 ('100dogsinmyneighbourhood', 'print-digital/one-hundred-dogs/'), ('craft', 'print-digital/paper/'), ('collage', ''), ('photography', ''), ('sketches', ''),
                  ('contact', 'about/'), ('contact-1', 'about/')]:
     redirect(old, new)
 write('404.html', '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found | Mengya Zhao</title><body style="margin:0;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:40px;background:#F6E7A1;color:#18181A;font:17px/1.5 system-ui,sans-serif"><h1 style="margin:0 0 12px;font-size:clamp(40px,9vw,96px);line-height:.95;letter-spacing:-.04em;color:#2437A8">Not here.</h1><p style="margin:0 0 20px">This page has moved or never existed.</p><p style="margin:0"><a href="/" style="color:#2437A8;font-weight:700">Go to the home page</a></p></body></html>')
