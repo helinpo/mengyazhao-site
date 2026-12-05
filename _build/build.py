@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Static site generator for mengyazhao.com. Usage: build.py <images_dir> <out_dir>"""
-import sys, os, csv, re, html
+import sys, os, csv, re, html, shutil
 from PIL import Image, ImageFilter, ImageOps
 import numpy as np
 from scipy import ndimage as ndi
@@ -186,6 +186,10 @@ CV = [('Upcoming', ['2027|Clay City Winter Residency, Throwing Shapes, Dublin, I
  ('Press & publications', ['2026|<i>SKIDMARX</i>, anthology zine, Moniker Press Studio, Vancouver, Canada', '2025|Clay Spotlight feature, FUSION Magazine, Canada', '2021|2022 MAU (Makers Artists United) Calendar, Vancouver, Canada', '2020|<i>Confetti</i>, zine, Sicily, Italy', '2019|Moniker Press Annual Calendar, Vancouver, Canada', '2015|Little Lantern Cultural Magazine, Vancouver, Canada'])]
 
 # ---------------------------------------------------------------- pages
+# Home "Sculpture" row: prepared cutouts of other works (not the fairy-tale series, which is already in the hero)
+_hc = sorted(f for f in os.listdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'homecuts')) if f.endswith('.webp'))
+for _f in _hc: shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'homecuts', _f), os.path.join(IMG, _f))
+HOMECUTS = ''.join(f'<span class="cut"><img src="{{R}}img/{_f}" alt="Ceramic sculpture by Mengya Zhao" loading="lazy"></span>' for _f in _hc)
 def cut(w, cls=''):
     return f'<a class="cut {cls}" href="{{R}}sculpture/the-cost-of-passing/{w["slug"]}/"><img src="{{R}}img/{w["key"]}-cut.webp" alt="{E(w["title"])}, ceramic sculpture"></a>'
 W = {w['slug']: w for w in WORKS}
@@ -196,7 +200,7 @@ home = f'''<section class="band b1"><div class="hero"><nav class="big" aria-labe
 <h1 class="giant">Mengya Zhao</h1><p class="small">Ceramic sculpture. Vancouver, Canada.</p></section><div class="fade f12"></div>
 <section class="band b2"><h2>Sculpture</h2><div class="row"><div class="links">
 <a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing <small>2026 to now</small></a><a href="{{R}}sculpture/minor-discomfort/">Minor Discomfort <small>2023 to 2026</small></a><a href="{{R}}sculpture/earlier-work/">Earlier Work <small>2021 to 2023</small></a><a href="{{R}}sculpture/functional-ceramics/">Functional Ceramics</a></div>
-<div class="trio">{cut(W['the-goose-girl'])}{cut(W['the-wild-swans'])}{cut(W['the-singing-bone'])}</div></div></section><div class="fade f23"></div>
+<div class="trio many">{HOMECUTS}</div></div></section><div class="fade f23"></div>
 <section class="band b3"><h2>Print &amp; Digital</h2><div class="links wide">''' + ''.join(f'<a href="{{R}}{h}">{E(l)}</a>' for l, h in SUB['print']) + f'''</div></section><div class="fade f34"></div>
 <section class="band b4"><h2>Public Art</h2><p class="lead">The Suzhou Alley Women's Mural, the Vancouver Mural Festival, and lanterns for the Still Moon Moon Festival.</p><div class="links wide"><a href="{{R}}public-art/">See the projects</a></div></section><div class="fade f45"></div>
 <section class="band b5"><h2>About</h2><div class="row"><img class="me" src="{{R}}img/portrait-t.jpg" alt="Mengya Zhao in the studio" loading="lazy">
