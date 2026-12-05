@@ -104,6 +104,7 @@ def page(path, title, sec, body, home=False):
     SF = {'cop': 'chokokutai-latin-400-normal.woff2', 'md': 'bitcount-grid-double-latin-wght-normal.woff2'}
     pf = SF.get(ser) or (SF['cop'] if path == '' else '')
     pre = f'<link rel="preload" href="{R}fonts/{pf}" as="font" type="font/woff2" crossorigin>' if pf else ''
+    if path == '': pre += f'<link rel="preload" href="{R}fonts/syne-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
     head = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(DESC)}">
 <link rel="icon" href="{R}favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="{R}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png"><link rel="preload" href="{R}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="{SITE}{path}">
@@ -209,7 +210,7 @@ portrait = folder('10-About')[0]; web(portrait, 'portrait')
 home = f'''<section class="band b1"><div class="hero"><nav class="big" aria-label="Main">
 <a href="{{R}}sculpture/the-cost-of-passing/">Sculpture</a><a href="{{R}}print-digital/printmaking/">Print &amp; Digital</a><a href="{{R}}public-art/">Public Art</a><a href="{{R}}about/">About</a><a href="{{R}}cv/">CV</a><a href="mailto:{EMAIL}">Email</a></nav>
 <div class="cluster">{cut(W['the-singing-bone'],'c1')}{cut(W['the-little-mermaid'],'c2')}{cut(W['the-goose-girl'],'c3')}{cut(W['the-wild-swans'],'c4')}{cut(W['the-robber-bridegroom'],'c5')}</div></div>
-<h1 class="giant">Mengya Zhao</h1><p class="small">Ceramic sculpture. Vancouver, Canada.</p></section><div class="fade f12"></div>
+<h1 class="giant">Mengya Zhao</h1></section><div class="fade f12"></div>
 <section class="band b2"><h2>Sculpture</h2><div class="row"><div class="links">
 <a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing <small>2026 to now</small></a><a href="{{R}}sculpture/minor-discomfort/">Minor Discomfort <small>2023 to 2026</small></a><a href="{{R}}sculpture/earlier-work/">Earlier Work <small>2021 to 2023</small></a><a href="{{R}}sculpture/functional-ceramics/">Functional Ceramics</a></div>
 <div class="trio many">{HOMECUTS}</div></div></section><div class="fade f23"></div>
