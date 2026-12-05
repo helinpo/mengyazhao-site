@@ -162,7 +162,7 @@ def gallery(path, title, sec, kicker, intro, items, credit=None, extra='', numbe
 # Kept copy = the one sitting next to the other angles of the same piece; its caption is carried over when only the dropped copy had one.
 def _byn(folder_, nums): return {folder_ + '/' + f for f in os.listdir(os.path.join(SRC, folder_)) if int(f.split('_', 1)[0]) in nums}
 DROP = (_byn('02-Functional-Ceramics', {20, 25, 26, 27, 30, 31, 32, 35, 36, 37, 38, 39, 40, 41, 42, 53, 59, 61})
-        | _byn('01-Ceramic-Sculptures', {5, 10, 11, 14, 16}) | _byn('00-Homepage', {26})
+        | _byn('01-Ceramic-Sculptures', {10, 11, 14, 16}) | _byn('00-Homepage', {26})
         | _byn('05-One-Hundred-Dogs', {96}))
 def _one(folder_, n): return next(iter(_byn(folder_, {n})))
 # ---------------------------------------------------------------- content
@@ -267,14 +267,54 @@ CAPS['12-CCGG/04_Amphibian Swirl.jpg'] = 'Amphibian Swirl, 11 × 14 × 19 cm, st
 CAPS['00-Homepage/016_Softly, We Vanish 3.jpg'] = 'Softly, We Vanish, 25 × 43 × 41 cm, stoneware and porcelain, 2025'
 CAPS['00-Homepage/020_IMG_5303 2.jpg'] = 'Glitch Ritual, 29 × 33 × 42 cm, stoneware, 2025'
 for _n in ('010_MS__T8A9996.jpg', '014_MS__T8A0001.jpg', '025_MS__T8A0112.jpg'): CAPS['00-Homepage/' + _n] = 'Photo: Marie Schwarze'
-MD_ITEMS = pick('00-Homepage', [5]) + folder('00-Homepage', 8, 33, skip=set(MD_TO_EARLIER + MD_TO_FUNCTIONAL))
-def _md_insert(anchor, rel, before=False):
-    i = next(n for n, r in enumerate(MD_ITEMS) if anchor in r); MD_ITEMS.insert(i if before else i + 1, rel)
-_md_insert('008_IMG_4334', '12-CCGG/01_Warrior front.jpg', before=True)
-for _r in ('12-CCGG/04_Amphibian Swirl.jpg', '12-CCGG/03_Wonderland Ox.jpg', '12-CCGG/02_Rowing in Place.jpg'): _md_insert('016_Softly', _r)
-gallery('sculpture/minor-discomfort/', 'Minor Discomfort', 'sculpture', 'Sculpture, 2023 to 2026',
-        ['The small daily frictions too slight to complain about and too persistent to forget. A conversation half heard. A joke that arrives a second late. A room arranged for someone else. Alone, each moment is trivial. Together, they decide who moves through public life with ease and who is always quietly adjusting.'],
-        MD_ITEMS, credit='Supported by the Canada Council for the Arts.', numbered=True)
+# Minor Discomfort (Dec 2026): index of works like the fairy-tale series, one page per work. Titles for the last ten came from her on Dec 5, 2026.
+MD_INTRO = ['The small daily frictions too slight to complain about and too persistent to forget. A conversation half heard. A joke that arrives a second late. A room arranged for someone else. Alone, each moment is trivial. Together, they decide who moves through public life with ease and who is always quietly adjusting.']
+def _mdw(slug, title, fo, n, year='', size='', materials='', photo='', collection='', views=()):
+    return dict(slug=slug, title=title, img=_one(fo, n), year=year, size=size, materials=materials, photo=photo, collection=collection, views=[_one(f, m) for f, m in views])
+MDW = [
+ _mdw('i-imagine-a-process-of-continuous-slipping', 'I Imagine a Process of Continuous Slipping', '00-Homepage', 5, '2026', '43 × 39 × 38 cm', 'Stoneware, colour stains, recycled glazes, image transfer, wire', photo='Byron Dauncey'),
+ _mdw('bow-before-the-curtain-falls', 'Bow Before the Curtain Falls', '00-Homepage', 33, collection='Victoria and Albert Museum, London, UK'),
+ _mdw('excus-h-e-me', 'Excus(h)e Me', '00-Homepage', 15, '2025', '40 × 34 × 45 cm', 'Porcelain, wire', collection='Museu de Ceràmica de Manises, Valencia, Spain'),
+ _mdw('how-i-stand', 'How I Stand', '12-CCGG', 1, '2025', '41 × 37 × 24 cm', 'Stoneware, porcelain, wire', views=[('00-Homepage', 8)]),
+ _mdw('splash', 'Splash', '00-Homepage', 11, '2025', '32 × 40 × 45 cm', 'Porcelain, wire'),
+ _mdw('from-stardust-to-lush-sprouts', 'From Stardust to Lush Sprouts', '00-Homepage', 12, '2025', '17 × 43 × 46 cm', 'Stoneware, porcelain, wire'),
+ _mdw('softly-we-vanish', 'Softly, We Vanish', '00-Homepage', 16, '2025', '25 × 43 × 41 cm', 'Stoneware, porcelain'),
+ _mdw('rowing-in-place', 'Rowing in Place', '12-CCGG', 2, '2025', '37 × 48 × 52 cm', 'Stoneware, wire'),
+ _mdw('glitch-ritual', 'Glitch Ritual', '00-Homepage', 20, '2025', '29 × 33 × 42 cm', 'Stoneware'),
+ _mdw('double-visage', 'Double Visage', '00-Homepage', 18, '2025'),
+ _mdw('moms-daughter', "Mom's Daughter", '00-Homepage', 13, '2025'),
+ _mdw('where-is-turtle', 'Where Is Turtle', '00-Homepage', 29, '2025'),
+ _mdw('what-if-i-say-no', 'What If I Say No', '00-Homepage', 27),
+ _mdw('constant-contrast', 'Constant Contrast', '00-Homepage', 24),
+ _mdw('the-waiting-season', 'The Waiting Season', '00-Homepage', 30),
+ _mdw('downward', 'Downward', '00-Homepage', 21),
+ _mdw('not-yet-at-rest', 'Not Yet at Rest', '00-Homepage', 9),
+ _mdw('minor-discomfort-wrist', 'Minor Discomfort: Wrist', '00-Homepage', 31),  # her words: "minor discomfort 之 手腕"; English title provisional
+ _mdw('wonderland-ox', 'Wonderland Ox', '12-CCGG', 3, '2025', '13 × 11 × 23 cm'),
+ _mdw('amphibian-swirl', 'Amphibian Swirl', '12-CCGG', 4, '2025', '11 × 14 × 19 cm', 'Stoneware'),
+]
+_mdc = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mdcuts')
+for w in MDW:
+    w['key'] = 'md-' + w['slug']; web(w['img'], w['key']); shutil.copy(os.path.join(_mdc, w['slug'] + '.webp'), os.path.join(IMG, w['key'] + '-cut.webp'))
+_MDP = 'sculpture/minor-discomfort/'
+mdtiles = ''.join(f'<a class="cut tile" href="{{R}}{_MDP}{w["slug"]}/"><img src="{{R}}img/{w["key"]}-cut.webp" alt="{E(w["title"])}, ceramic sculpture by Mengya Zhao" loading="lazy"><span><b>{i:02d}</b><span><strong>{E(w["title"])}</strong>' + (f'<br><small>{w["year"]}</small>' if w['year'] else '') + '</span></span></a>' for i, w in enumerate(MDW, 1))
+_CUR[0] = _MDP
+MD_STUDIO = [_one('00-Homepage', n) for n in (25, 10, 14, 22)]  # three by Marie Schwarze (captioned), one of her own
+page(_MDP, 'Minor Discomfort | Mengya Zhao', 'sculpture',
+     '<div class="intro"><p class="kicker">Sculpture, 2023 to 2026</p><h1>Minor Discomfort</h1>' + ''.join(f'<p>{p}</p>' for p in MD_INTRO) + '<p class="credit">Supported by the Canada Council for the Arts.</p></div>' +
+     '<section class="tiles even">' + mdtiles + '</section><section class="studio"><h2 class="kicker">In the studio</h2>' + figs(MD_STUDIO, 'grid rows') + '</section>')
+for i, w in enumerate(MDW):
+    rows = [(k, v) for k, v in (('Year', w['year']), ('Materials', w['materials']), ('Size', w['size']), ('Collection', w['collection']), ('Photo', w['photo'])) if v]
+    nxt = MDW[(i + 1) % len(MDW)]; views = ''
+    for n, rel in enumerate(w['views']):
+        vk = f'{w["key"]}-view-{n + 2}'; vw, vh = web(rel, vk)
+        views += f'<figure><a href="{{R}}img/{vk}.jpg"><img src="{{R}}img/{vk}-t.jpg" width="{vw}" height="{vh}" loading="lazy" alt="{E(w["title"])}, view {n + 2}, ceramic sculpture by Mengya Zhao"></a></figure>'
+    if views: views = f'<section class="views">{views}</section>'
+    page(f'{_MDP}{w["slug"]}/', f'{w["title"]} | Mengya Zhao', 'sculpture',
+         f'<p class="crumb"><a href="{{R}}{_MDP}">Minor Discomfort</a> / {i+1:02d} of {len(MDW):02d}</p><div class="work"><a href="{{R}}img/{w["key"]}.jpg"><img src="{{R}}img/{w["key"]}.jpg" alt="{E(w["title"])}, ceramic sculpture by Mengya Zhao"></a><div><h1>{E(w["title"])}</h1><dl>' +
+         ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows) + f'</dl><p class="links wide"><a href="{{R}}{_MDP}">All works</a><a class="next" href="{{R}}{_MDP}{nxt["slug"]}/">Next: {E(nxt["title"])}</a></p></div></div>' + views)
+# "If It Is in Your Heart, It Is Everywhere" is a 2023 work (she said Dec 5, 2026): shown in Earlier Work, not Minor Discomfort.
+CAPS[_one('01-Ceramic-Sculptures', 5)] = 'If It Is in Your Heart, It Is Everywhere, 2023'
 gallery('sculpture/earlier-work/', 'Earlier Work', 'sculpture', 'Sculpture and installation, 2021 to 2023', [], pick('00-Homepage', MD_TO_EARLIER) + folder('01-Ceramic-Sculptures'), numbered=True)
 gallery('sculpture/functional-ceramics/', 'Functional Ceramics', 'sculpture', 'Cups, vessels and objects',
         ['Ceramics made for the table: mugs, cups, teapots, vases and candle holders, first taken to coffee shops, restaurants and dessert stores to test the boundary between everyday food ware and art.'], pick('00-Homepage', LANTERN + MD_TO_FUNCTIONAL) + folder('02-Functional-Ceramics'), numbered=True,
