@@ -151,9 +151,17 @@ def figs(items, cls='grid'):
 
 def gallery(path, title, sec, kicker, intro, items, credit=None, extra='', numbered=False):
     _CUR[0] = path
+    items = [i for i in items if i not in DROP]
     body = f'<div class="intro"><p class="kicker">{E(kicker)}</p><h1>{E(title)}</h1>' + ''.join(f'<p>{p}</p>' for p in intro) + (f'<p class="credit">{credit}</p>' if credit else '') + '</div>' + extra + figs(items, 'grid numbered' if numbered else 'grid') + ("<script>if(/[?&]review/.test(location.search))document.documentElement.className+=' review'</script>" if numbered else '')
     page(path, f'{title} | Mengya Zhao', sec, body)
 
+# Duplicate photos (identical files uploaded twice on the old site). Dec 2026: she asked for same-angle duplicates to be removed.
+# Kept copy = the one sitting next to the other angles of the same piece; its caption is carried over when only the dropped copy had one.
+def _byn(folder_, nums): return {folder_ + '/' + f for f in os.listdir(os.path.join(SRC, folder_)) if int(f.split('_', 1)[0]) in nums}
+DROP = (_byn('02-Functional-Ceramics', {20, 25, 26, 27, 30, 31, 32, 35, 36, 37, 38, 39, 40, 41, 42, 53, 59, 61})
+        | _byn('01-Ceramic-Sculptures', {5, 10, 11, 14, 16}) | _byn('00-Homepage', {26})
+        | _byn('05-One-Hundred-Dogs', {96}) | _byn('08-Digital-Collage', {16}))
+def _one(folder_, n): return next(iter(_byn(folder_, {n})))
 # ---------------------------------------------------------------- content
 H = '00-Homepage/'
 WORKS = [
@@ -233,6 +241,7 @@ for i, w in enumerate(WORKS):
          ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows) + f'</dl><p class="links wide"><a href="{{R}}sculpture/the-cost-of-passing/">All works</a><a class="next" href="{{R}}sculpture/the-cost-of-passing/{nxt["slug"]}/">Next: {E(nxt["title"])}</a></p></div></div>' + views)
 
 MD_TO_EARLIER = [13, 17, 19, 23, 26, 29]; MD_TO_FUNCTIONAL = [32]; LANTERN = [7, 900]
+CAPS[_one('02-Functional-Ceramics', 46)] = 'Cup'; CAPS[_one('02-Functional-Ceramics', 60)] = 'Coffee Cup'  # carried over from the dropped duplicate copies
 CAPS['00-Homepage/005_W5A.jpg'] = 'I Imagine a Process of Continuous Slipping, 43 × 39 × 38 cm, stoneware, colour stains, recycled glazes, image transfer and wire, 2026. Photo: Byron Dauncey'
 for _n in ('007_DSCF3020.jpg', '900_DSCF3022.jpg'): CAPS['00-Homepage/' + _n] = 'Lantern, 2026'
 def pick(name, nums):
