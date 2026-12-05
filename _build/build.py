@@ -104,7 +104,7 @@ def page(path, title, sec, body, home=False):
     SF = {'cop': 'chokokutai-latin-400-normal.woff2', 'md': 'bitcount-grid-double-latin-wght-normal.woff2'}
     pf = SF.get(ser) or (SF['cop'] if path == '' else '')
     pre = f'<link rel="preload" href="{R}fonts/{pf}" as="font" type="font/woff2" crossorigin>' if pf else ''
-    if path == '': pre += f'<link rel="preload" href="{R}fonts/syne-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
+    pre += f'<link rel="preload" href="{R}fonts/syne-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
     head = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(DESC)}">
 <link rel="icon" href="{R}favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="{R}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png"><link rel="preload" href="{R}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="{SITE}{path}">
