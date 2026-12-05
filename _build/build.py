@@ -100,18 +100,21 @@ def write(path, s):
 
 def page(path, title, sec, body, home=False):
     depth = path.count('/'); R = '../' * depth; PAGES.append(path)
+    ser = 'cop' if path.startswith('sculpture/the-cost-of-passing/') else 'md' if path.startswith('sculpture/minor-discomfort/') else ''
+    SF = {'cop': 'chokokutai-latin-400-normal.woff2', 'md': 'bitcount-grid-double-latin-wght-normal.woff2'}
+    pre = f'<link rel="preload" href="{R}fonts/{SF[ser]}" as="font" type="font/woff2" crossorigin>' if ser else ''
     head = f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{E(title)}</title><meta name="description" content="{E(DESC)}">
 <link rel="icon" href="{R}favicon.svg" type="image/svg+xml"><link rel="alternate icon" href="{R}favicon.ico" sizes="any"><link rel="apple-touch-icon" href="{R}apple-touch-icon.png"><link rel="preload" href="{R}fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="canonical" href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:title" content="{E(title)}"><meta property="og:description" content="{E(DESC)}"><meta property="og:url" content="{SITE}{path}"><meta property="og:image" content="{SITE}img/cop-the-robber-bridegroom.jpg">
-<link rel="stylesheet" href="{R}style.css">{LD if path in ("", "about/") else ""}{GSV if path == "" else ""}</head>'''
+{pre}<link rel="stylesheet" href="{R}style.css">{LD if path in ("", "about/") else ""}{GSV if path == "" else ""}</head>'''
     if home:
         write(path + 'index.html', head + f'<body class="home">{body.replace("{R}", R)}</body></html>'); return
     nav = ''.join(f'<a href="{R}{h}"{" aria-current=\"page\"" if k == sec else ""}>{E(l)}</a>' for k, l, h in NAV) + f'<a href="mailto:{EMAIL}">Email</a>'
     sub = ''
     if sec in SUB:
         sub = '<nav class="sub" aria-label="Section">' + ''.join(f'<a href="{R}{h}"{" aria-current=\"page\"" if h == path else ""}>{E(l)}</a>' for l, h in SUB[sec]) + '</nav>'
-    write(path + 'index.html', head + f'''<body class="s-{sec}"><header class="top"><a class="name" href="{R}">Mengya Zhao</a><nav aria-label="Main">{nav}</nav></header>
+    write(path + 'index.html', head + f'''<body class="s-{sec}{" t-" + ser if ser else ""}"><header class="top"><a class="name" href="{R}">Mengya Zhao</a><nav aria-label="Main">{nav}</nav></header>
 {sub}<main>{body.replace("{R}", R)}</main>
 <footer class="foot"><span>© Mengya Zhao</span><span><a href="mailto:{EMAIL}">{EMAIL}</a> <a href="{IG}">Instagram</a></span></footer></body></html>''')
 
