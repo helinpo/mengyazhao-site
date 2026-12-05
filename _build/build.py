@@ -214,7 +214,7 @@ home = f'''<section class="band b1"><div class="hero"><nav class="big" aria-labe
 <div class="cluster">{cut(W['the-singing-bone'],'c1')}{cut(W['the-little-mermaid'],'c2')}{cut(W['the-goose-girl'],'c3')}{cut(W['the-wild-swans'],'c4')}{cut(W['the-robber-bridegroom'],'c5')}</div></div>
 <h1 class="giant">Mengya Zhao</h1></section><div class="fade f12"></div>
 <section class="band b2"><h2>Sculpture</h2><div class="row"><div class="links">
-<a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing <small>2026 to now</small></a><a href="{{R}}sculpture/minor-discomfort/">Minor Discomfort <small>2024 to 2026</small></a><a href="{{R}}sculpture/earlier-work/">Earlier Work <small>2021 to 2023</small></a><a href="{{R}}sculpture/functional-ceramics/">Functional Ceramics</a></div>
+<a href="{{R}}sculpture/the-cost-of-passing/">The Cost of Passing <small>2026 to now</small></a><a href="{{R}}sculpture/minor-discomfort/">Minor Discomfort <small>2024 to 2026</small></a><a href="{{R}}sculpture/earlier-work/">Earlier Work <small>before 2024</small></a><a href="{{R}}sculpture/functional-ceramics/">Functional Ceramics</a></div>
 <div class="trio many">{HOMECUTS}</div></div></section><div class="fade f23"></div>
 <section class="band b3"><h2>Print &amp; Digital</h2><div class="row"><div class="links">''' + ''.join(f'<a href="{{R}}{h}">{E(l)}</a>' for l, h in SUB['print']) + f'''</div><div class="trio tall">{ILLCUTS}</div></div></section><div class="fade f34"></div>
 <section class="band b4"><h2>Public Art</h2><p class="lead">The Suzhou Alley Women's Mural, the Vancouver Mural Festival, and lanterns for the Still Moon Moon Festival.</p><div class="links wide"><a href="{{R}}public-art/">See the projects</a></div></section><div class="fade f45"></div>
@@ -317,7 +317,7 @@ for i, w in enumerate(MDW):
          ''.join(f'<div><dt>{E(k)}</dt><dd>{E(v)}</dd></div>' for k, v in rows) + f'</dl><p class="links wide"><a href="{{R}}{_MDP}">All works</a><a class="next" href="{{R}}{_MDP}{nxt["slug"]}/">Next: {E(nxt["title"])}</a></p></div></div>' + views)
 # "If It Is in Your Heart, It Is Everywhere" is a 2023 work (she said Dec 5, 2026): shown in Earlier Work, not Minor Discomfort.
 CAPS[_one('01-Ceramic-Sculptures', 5)] = 'If It Is in Your Heart, It Is Everywhere, 2023'
-gallery('sculpture/earlier-work/', 'Earlier Work', 'sculpture', 'Sculpture and installation, 2021 to 2023', [], pick('00-Homepage', MD_TO_EARLIER) + folder('01-Ceramic-Sculptures'), numbered=True)
+gallery('sculpture/earlier-work/', 'Earlier Work', 'sculpture', 'Sculpture and installation, before 2024', [], pick('00-Homepage', MD_TO_EARLIER) + folder('01-Ceramic-Sculptures'), numbered=True)
 gallery('sculpture/functional-ceramics/', 'Functional Ceramics', 'sculpture', 'Cups, vessels and objects',
         ['Ceramics made for the table: mugs, cups, teapots, vases and candle holders, first taken to coffee shops, restaurants and dessert stores to test the boundary between everyday food ware and art.'], pick('00-Homepage', LANTERN + MD_TO_FUNCTIONAL) + folder('02-Functional-Ceramics'), numbered=True,
         extra=REEL)
