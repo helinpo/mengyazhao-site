@@ -273,8 +273,8 @@ def _mdw(slug, title, fo, n, year='', size='', materials='', photo='', collectio
     return dict(slug=slug, title=title, img=_one(fo, n), year=year, size=size, materials=materials, photo=photo, collection=collection, views=[_one(f, m) for f, m in views])
 MDW = [
  _mdw('i-imagine-a-process-of-continuous-slipping', 'I Imagine a Process of Continuous Slipping', '00-Homepage', 5, '2026', '43 × 39 × 38 cm', 'Stoneware, colour stains, recycled glazes, image transfer, wire', photo='Byron Dauncey'),
- _mdw('bow-before-the-curtain-falls', 'Bow Before the Curtain Falls', '00-Homepage', 33, collection='Victoria and Albert Museum, London, UK'),
- _mdw('excus-h-e-me', 'Excus(h)e Me', '00-Homepage', 15, '2025', '40 × 34 × 45 cm', 'Porcelain, wire', collection='Museu de Ceràmica de Manises, Valencia, Spain'),
+ _mdw('bow-before-the-curtain-falls', 'Bow Before the Curtain Falls', '00-Homepage', 33, '2024'),
+ _mdw('excus-h-e-me', 'Excus(h)e Me', '00-Homepage', 15, '2025', '40 × 34 × 45 cm', 'Porcelain, wire'),
  _mdw('how-i-stand', 'How I Stand', '12-CCGG', 1, '2025', '41 × 37 × 24 cm', 'Stoneware, porcelain, wire', views=[('00-Homepage', 8)]),
  _mdw('splash', 'Splash', '00-Homepage', 11, '2025', '32 × 40 × 45 cm', 'Porcelain, wire'),
  _mdw('from-stardust-to-lush-sprouts', 'From Stardust to Lush Sprouts', '00-Homepage', 12, '2025', '17 × 43 × 46 cm', 'Stoneware, porcelain, wire'),
@@ -284,15 +284,17 @@ MDW = [
  _mdw('double-visage', 'Double Visage', '00-Homepage', 18, '2025'),
  _mdw('moms-daughter', "Mom's Daughter", '00-Homepage', 13, '2025'),
  _mdw('where-is-turtle', 'Where Is Turtle', '00-Homepage', 29, '2025'),
- _mdw('what-if-i-say-no', 'What If I Say No', '00-Homepage', 27),
- _mdw('constant-contrast', 'Constant Contrast', '00-Homepage', 24),
- _mdw('the-waiting-season', 'The Waiting Season', '00-Homepage', 30),
- _mdw('downward', 'Downward', '00-Homepage', 21),
- _mdw('not-yet-at-rest', 'Not Yet at Rest', '00-Homepage', 9),
+ _mdw('what-if-i-say-no', 'What If I Say No', '00-Homepage', 27, '2025'),
+ _mdw('constant-contrast', 'Constant Contrast', '00-Homepage', 24, '2025'),
+ _mdw('the-waiting-season', 'The Waiting Season', '00-Homepage', 30, '2025'),
+ _mdw('downward', 'Downward', '00-Homepage', 21, '2024'),
+ _mdw('not-yet-at-rest', 'Not Yet at Rest', '00-Homepage', 9, '2025'),
  _mdw('minor-discomfort-wrist', 'Minor Discomfort: Wrist', '00-Homepage', 31),  # her words: "minor discomfort 之 手腕"; English title provisional
  _mdw('wonderland-ox', 'Wonderland Ox', '12-CCGG', 3, '2025', '13 × 11 × 23 cm'),
  _mdw('amphibian-swirl', 'Amphibian Swirl', '12-CCGG', 4, '2025', '11 × 14 × 19 cm', 'Stoneware'),
 ]
+# Dec 5, 2026: she asked for year order (oldest first) and no collection line on the work pages. Undated works sit at the end of 2025.
+MDW.sort(key=lambda w: float(w['year'] or 2025.5))
 _mdc = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mdcuts')
 for w in MDW:
     w['key'] = 'md-' + w['slug']; web(w['img'], w['key']); shutil.copy(os.path.join(_mdc, w['slug'] + '.webp'), os.path.join(IMG, w['key'] + '-cut.webp'))
