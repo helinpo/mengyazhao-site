@@ -152,10 +152,10 @@ def figs(items, cls='grid'):
         out.append(f'<figure><a href="{{R}}img/{key}.jpg"><img src="{{R}}img/{key}-t.jpg" width="{w}" height="{h}" loading="lazy" alt="{E(c) if c else "Ceramic sculpture by Mengya Zhao, Vancouver, Canada" if rel.startswith(("00-", "01-", "02-", "11-", "12-")) else "Artwork by Mengya Zhao"}"></a>' + (f'<figcaption>{E(c)}</figcaption>' if c else '') + '</figure>')
     out.append('</section>'); return '\n'.join(out)
 
-def gallery(path, title, sec, kicker, intro, items, credit=None, extra='', numbered=False):
+def gallery(path, title, sec, kicker, intro, items, credit=None, extra='', numbered=False, rows=False):
     _CUR[0] = path
     items = [i for i in items if i not in DROP]
-    body = f'<div class="intro"><p class="kicker">{E(kicker)}</p><h1>{E(title)}</h1>' + ''.join(f'<p>{p}</p>' for p in intro) + (f'<p class="credit">{credit}</p>' if credit else '') + '</div>' + extra + figs(items, 'grid numbered' if numbered else 'grid') + ("<script>if(/[?&]review/.test(location.search))document.documentElement.className+=' review'</script>" if numbered else '')
+    body = f'<div class="intro"><p class="kicker">{E(kicker)}</p><h1>{E(title)}</h1>' + ''.join(f'<p>{p}</p>' for p in intro) + (f'<p class="credit">{credit}</p>' if credit else '') + '</div>' + extra + figs(items, ('grid numbered' if numbered else 'grid') + (' rows' if rows else '')) + ("<script>if(/[?&]review/.test(location.search))document.documentElement.className+=' review'</script>" if numbered else '')
     page(path, f'{title} | Mengya Zhao', sec, body)
 
 # Duplicate photos (identical files uploaded twice on the old site). Dec 2026: she asked for same-angle duplicates to be removed.
@@ -281,7 +281,8 @@ gallery('sculpture/functional-ceramics/', 'Functional Ceramics', 'sculpture', 'C
         extra=REEL)
 gallery('print-digital/printmaking/', 'Printmaking', 'print', 'Monotype, linocut, woodblock, etching', [], folder('03-Printmaking'))
 gallery('print-digital/illustration/', 'Illustration', 'print', 'Digital illustration', [], folder('04-Illustration'))
-gallery('print-digital/one-hundred-dogs/', 'One Hundred Dogs', 'print', 'One hundred dogs in my neighbourhood', [], folder('05-One-Hundred-Dogs'))
+# rows=True: left-to-right reading order (1 2 3 / 4 5 6). Order = folder order, which matches the numbers in her captions (001-105).
+gallery('print-digital/one-hundred-dogs/', 'One Hundred Dogs', 'print', 'One hundred dogs in my neighbourhood', [], folder('05-One-Hundred-Dogs'), rows=True)
 # Digital Collage section removed Dec 2026 at her request (unsure about rights in the source elements). Do not re-add.
 gallery('print-digital/paper/', 'Paper', 'print', 'Paper works, 2016 to 2017', [], folder('06-Craft-Paper'))
 
