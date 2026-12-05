@@ -87,7 +87,7 @@ SUB = {'sculpture': [('The Cost of Passing', 'sculpture/the-cost-of-passing/'), 
                      ('Earlier Work', 'sculpture/earlier-work/'), ('Functional Ceramics', 'sculpture/functional-ceramics/')],
        'print': [('Printmaking', 'print-digital/printmaking/'), ('Illustration', 'print-digital/illustration/'),
                  ('One Hundred Dogs', 'print-digital/one-hundred-dogs/'), ('Paper', 'print-digital/paper/')]}
-EMAIL, IG = 'inquiry@mengyazhao.com', 'https://www.instagram.com/mengyazhaoo/'
+EMAIL, IG = 'hello@mengyazhao.com', 'https://www.instagram.com/mengyazhaoo/'
 LD = '<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mengya Zhao","url":"https://www.mengyazhao.com/","jobTitle":"Artist","description":"Multidisciplinary artist based in Vancouver, Canada, with a primary focus on ceramic sculpture.","knowsAbout":["Ceramic sculpture","Hand-built ceramics","Printmaking"],"homeLocation":{"@type":"Place","name":"Vancouver, British Columbia, Canada"},"sameAs":["https://www.instagram.com/mengyazhaoo/"],"image":"https://www.mengyazhao.com/img/cop-the-robber-bridegroom.jpg"}</script>'
 GSV = '<meta name="google-site-verification" content="yMjxFf4US1Cp-qFstnL_E4fCUndC6EJeBmaIDpo9GsY">'
 DESC = 'Mengya Zhao is a multidisciplinary artist based in Vancouver, Canada, with a primary focus on ceramic sculpture.'
