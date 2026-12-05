@@ -213,7 +213,7 @@ for i, w in enumerate(WORKS):
     rows = [('After', w['src']), ('Year', '2026')] + [(k.title(), w[k]) for k in ('materials', 'size') if w.get(k)] + [('Photo', 'Byron Dauncey')]
     nxt = WORKS[(i + 1) % len(WORKS)]
     vdir = os.path.join(SRC, '11-Views', w['slug'])
-    vrels = [f'11-Views/{w["slug"]}/{f}' for f in sorted(os.listdir(vdir)) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))] if os.path.isdir(vdir) else []
+    vrels = [f'11-Views/{w["slug"]}/{f}' for f in sorted(os.listdir(vdir)) if f.lower().endswith(('.jpg', '.jpeg', '.png', '.webp'))] if os.path.isdir(vdir) and w['slug'] not in ('the-little-mermaid',) else []  # Little Mermaid: single image only, by her choice
     views = ''
     for n, rel in enumerate(vrels):
         vk = f'cop-{w["slug"]}-view-{n + 2}'; vw, vh = web(rel, vk)
