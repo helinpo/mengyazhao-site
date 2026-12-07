@@ -174,7 +174,7 @@ WORKS = [
  dict(slug='the-goose-girl', title='The Goose Girl', src='Brothers Grimm', img=folder('00-Homepage', 2, 2)[0], materials='Stoneware, colour stains, glaze, wire', size='54 × 52 × 53 cm'),
  dict(slug='the-robber-bridegroom', title='The Robber Bridegroom', src='Brothers Grimm', img=folder('00-Homepage', 1, 1)[0], materials='Stoneware, glaze, wire', size='50 × 54 × 56 cm'),
 ]
-LATER = [('06', 'Jorinde and Joringel', 'Photographs to come'), ('07', 'Maiden Maleen', 'Photographs to come'), ('08', 'Brother and Sister', 'In the studio'),
+LATER = [('06', 'Jorinde and Joringel', 'Photographs to come'), ('07', 'Maiden Maleen', 'Photographs to come'), ('08', 'Brother and Sister', 'Photographs to come'),
          ('09', 'The Three Languages', 'In the studio'), ('10', 'Faithful John', 'In the studio')]
 for w in WORKS:
     w['key'] = 'cop-' + w['slug']; w['tw'], w['th'] = web(w['img'], w['key']); cutout(w['img'], w['key'])
